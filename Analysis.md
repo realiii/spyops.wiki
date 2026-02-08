@@ -1,6 +1,5 @@
-## Analysis
-### Extract
-#### `clip`
+## Extract
+### `clip`
 Extracts features using the features of a polygon feature class. Extracted
 features are cut along the edges of the operator polygons.
 
@@ -18,7 +17,7 @@ target = FeatureClass(geopackage=gpkg, name='clipped_hydro_a')
 fc = clip(source, operator=operator, target=target)
 ```
 
-#### `select`
+### `select`
 Select features from a feature class using a where clause (optional) and
 write results to a target feature class.
 
@@ -33,7 +32,7 @@ target = FeatureClass(geopackage=gpkg, name='selected_structures_a')
 fc = select(source, target=target, where="""ENTITY = 'Golf course' AND VALIDATE = 1987""")
 ```
 
-#### `split`
+### `split`
 Extracts features for each polygon in the operator feature class and uses
 values from the specified field to name the output feature classes.
 
@@ -49,7 +48,7 @@ output = GeoPackage.create('/another/path/hydro_split.gpkg')
 fcs = split(source, operator=operator, field='DATANAME', geopackage=output)
 ```
 
-#### `split_by_attributes`
+### `split_by_attributes`
 Split an input table or feature class by groups of attributes.
 
 ```python
@@ -63,7 +62,7 @@ output = GeoPackage.create('/another/path/transmission_split.gpkg')
 fcs = split_by_attributes(source, group_fields=('ENTITY', 'CODE'), geopackage=output)
 ```
 
-#### `table_select`
+### `table_select`
 Select rows from a table using a where clause (optional) and 
 write results to a target table.
 
@@ -79,8 +78,8 @@ tbl = table_select(source, target=target, where_clause="""FIPS_CNTRY = 'PE'""")
 ```
 
 
-### Overlay
-#### `erase`
+## Overlay
+### `erase`
 Removes the portion of the input feature class that overlaps with the
 operator feature class.
 
@@ -98,7 +97,7 @@ target = FeatureClass(geopackage=gpkg, name='erased_hydro_a')
 fc = erase(source, operator=operator, target=target)
 ```
 
-#### `intersect`
+### `intersect`
 Extracts the portion of the input feature class that overlaps with the
 operator feature class.  Optionally, extends the output feature class
 with attributes from the operator feature class.
@@ -128,7 +127,7 @@ fc = intersect(source, operator=operator, target=target,
                algorithm_option=AlgorithmOption.CLASSIC)
 ```
 
-#### `symmetrical_difference`
+### `symmetrical_difference`
 Extracts the portion of the input feature class and operator feature class
 that do not intersect.  Optionally, extends the output feature class
 with attributes from the operator feature class.
@@ -157,7 +156,7 @@ fc = symmetrical_difference(source, operator=operator, target=target,
                             algorithm_option=AlgorithmOption.CLASSIC)
 ```
 
-#### `union`
+### `union`
 Combines the geometries from the source and operator feature classes into
 a single output feature class. The output contains all features from both
 inputs, with overlapping areas split into separate features. Optionally,

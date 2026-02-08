@@ -1,6 +1,6 @@
 Settings can be used globally or on a specific function call using context managers.
 
-### General
+## General
 The default for `spyops` is to avoid overwriting existing GeoPackages, Feature Classes, and Tables.  
 
 ```python
@@ -16,8 +16,8 @@ with Swap(Setting.OVERWRITE, True):
     fc = clip(source, operator=operator, target=target)
 ```
 
-### Coordinates
-#### Output Coordinate System
+## Coordinates
+### Output Coordinate System
 The `output_coordinate_system` setting can be used to specify the coordinate reference system (CRS) for the `target`
 feature class.  The default is `None`, which means that the `target` feature class will have the CRS of the 
 `source` feature class.
@@ -51,7 +51,7 @@ If the `source` and / or `operator` feature class(es) have different Spatial Ref
 needed to transform the `source` and / or `operator` feature class(es).  When a transformation guess is used, a 
 warning will be shown that describes the guess.
 
-#### Geographic Transformations
+### Geographic Transformations
 The `geographic_transformations` setting can be used to specify transformations between coordinate systems and / or 
 datums.  When transforming spatial data having different datums it is essential to use the grid files to ensure that 
 the datum transformations are as accurate as possible.
@@ -112,7 +112,7 @@ If no `geographic_transformations` are specified then a "best guess" will be mad
 The "best guess" is "best" based on `pyroj` determiniation and if this does not exist (for example, a grid file is 
 missing) then the first transformation in the list of available transformations is used.
 
-#### Extent
+### Extent
 The `extent` setting can be used to restrict processing to a specific area of interest.  The `extent` limits the 
 features used in processing, any feature that is within or touches the extent will be considered for processing, 
 there is no clipping performed by the extent.  A coordinate reference system must be specified for the extent when 
@@ -134,8 +134,8 @@ with Swap(Setting.EXTENT, extent):
     fc = erase(source=source, operator=operator, target=target)
 ```
 
-### Geometry Dimensions
-#### XY Tolerance
+## Geometry Dimensions
+### XY Tolerance
 In the dimension category, the `xy_tolerance` setting can be used to specify a tolerance value for XY coordinates.
 The default for `xy_tolerance` is `None`, for the most part it is recommended to use the default unless you have a 
 specific reason to change it, for example, if dealing with some dirty data or need to downgrade the data fidelity.
@@ -163,7 +163,7 @@ units as based on the CRS of the `target` (either from `source` or from `output_
 Be cautious when working with a mixture of different coordinate reference systems that have different units 
 (e.g. metres, feet, US Survey Feet, decimal degrees, etc.).
 
-#### M/Z Options
+### M/Z Options
 The `output_m_option` and `output_z_option` settings can be used to control how M and Z values are handled in the 
 output feature class based in the inputs. The `z_value` setting can be used to specify a constant Z 
 value for the output feature class when z values are present or specified for output.  The `z_value` will only be used
@@ -191,13 +191,14 @@ with (Swap(Setting.OUTPUT_M_OPTION, OutputMOption.DISABLED),
     fc = clip(source, operator=operator, target=target)
 ```
 
-### Workspace
+## Workspace
 In the workspace category are the `current_workspace` and `scratch_workspace` settings can be used to specify 
 the current workspace for analysis operations. These settings allow you to control where intermediate and final 
 results are stored during analysis tasks.  The main benefit of specifying a `current_workspace` is that it allows 
 you use strings to specify feature classes and tables instead of fully hydrated `FeatureClass` and `Table` objects.
 The `scratch_workspace` setting is used to specify a workspace for temporary results.
 
+### Current Workspace
 ```python
 from fudgeo import GeoPackage, FeatureClass
 from spyops.analysis.extract import clip
@@ -218,6 +219,7 @@ with Swap(Setting.CURRENT_WORKSPACE, gpkg):
     fc = clip('hydro_a', operator='index_a', target=target)
 ```
 
+### Scratch Folder
 The `scratch_folder` setting can be used to specify a temporary folder.  Not presently used by any internal operations.
 
 ```python
