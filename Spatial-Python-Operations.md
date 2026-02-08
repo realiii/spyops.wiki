@@ -1,1 +1,0 @@
-Spatial Python Operations (SPyOps)
