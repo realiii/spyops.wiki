@@ -152,7 +152,7 @@ source = gpkg['hydro_a']
 copy(source, target=FeatureClass(geopackage=gpkg, name='hydro_a_copy'))
 ```
 
-# `delete`
+### `delete`
 Delete tables and feature classes from a GeoPackage.  This is permanent deletion with no backup.
 
 ```python
