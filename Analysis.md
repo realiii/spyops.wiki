@@ -19,7 +19,7 @@ fc = clip(source, operator=operator, target=target)
 
 ### `select`
 Select features from a feature class using a where clause (optional) and
-write results to a target feature class.
+write results to a target feature class.  Aliased as `extract_features`.
 
 ```python
 from fudgeo import GeoPackage, FeatureClass
@@ -64,7 +64,7 @@ fcs = split_by_attributes(source, group_fields=('ENTITY', 'CODE'), geopackage=ou
 
 ### `table_select`
 Select rows from a table using a where clause (optional) and 
-write results to a target table.
+write results to a target table.  Aliased as `extract_rows`.
 
 ```python
 from fudgeo import GeoPackage, Table
