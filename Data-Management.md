@@ -54,8 +54,8 @@ srs = srs_from_crs(CRS(4326))
 fc = create_feature_class(
     geopackage=gpkg, name='fire_hydrants_p', srs=srs, 
     shape_type=ShapeType.point, z_enabled=True,
-    fields=[Field(name='ID', type=FieldType.integer), 
-            Field(name='COLOR', type=FieldType.text)], 
+    fields=[Field(name='ID', data_type=FieldType.integer), 
+            Field(name='COLOR', data_type=FieldType.text)], 
 )
 ```
 
