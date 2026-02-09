@@ -135,7 +135,145 @@ delete_field(source, fields=['STATUS', 'YEAR'])
 ```
 
 ## General
+### `copy`
+Creates a copy of a table or feature class in the same or different GeoPackage.
+The function copies the schema, data, and optionally applies a where clause to
+filter which rows are copied. This operation is useful for creating backups, 
+duplicating data for testing, or moving data between GeoPackages while 
+preserving the structure and content.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management.general import copy
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+copy(source, target=FeatureClass(geopackage=gpkg, name='hydro_a_copy'))
+```
+
+# `delete`
+Delete tables and feature classes from a GeoPackage.  This is permanent deletion with no backup.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.general import delete
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+delete(['hydro_a', 'hydro_zm_a'])
+```
 
 ## Indexes
+### `add_attribute_index`
+Creates an attribute index on one or more fields in a table or feature class to
+improve query performance. Attribute indexes speed up searches and filtering
+operations on the specified fields. The function accepts a single field name or
+a list of field names to include in the index. Creating indexes on frequently
+queried fields can significantly reduce query execution time, especially for
+large datasets.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.indexes import add_attribute_index
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+add_attribute_index(source, name='IDX_HYDRO_STATUS_YEAR', 
+                    index_fields=['STATUS', 'YEAR'])
+```
+
+### `add_spatial_index`
+Creates a spatial index on the geometry column of a feature class to improve
+spatial queries. Spatial indexes speed up queries that filter based on spatial
+relationships between features. Spatial indexes are automatically created when
+a feature class is added to a GeoPackage.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.indexes import add_spatial_index
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+add_spatial_index(source)
+```
+
+### `remove_attribute_index`
+Deletes an attribute index from a table or feature class.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.indexes import remove_attribute_index
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+remove_attribute_index(source, name='IDX_HYDRO_STATUS_YEAR')
+```
+
+### `remove_spatial_index`
+Deletes a spatial index from a feature class.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.indexes import remove_spatial_index
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+remove_spatial_index(source)
+```
 
 ## Table
+### `create_table`
+Creates a new table in the GeoPackage with the specified name and schema.
+The function initializes an empty table with the provided schema definition. 
+If no fields are specified the table will only contain primary key field.
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from spyops.management.table import create_table
+
+gpkg = GeoPackage('/some/path/data.gpkg')
+
+table = create_table(
+    geopackage=gpkg, name='personnel', 
+    fields=[
+        Field(name='ID', data_type=FieldType.integer), 
+        Field(name='FIRST_NAME', data_type=FieldType.text),
+        Field(name='LAST_NAME', data_type=FieldType.text)
+    ])
+```
+
+### `delete_rows`
+Deletes rows from a table based on an optional where clause. If no where 
+clause is provided, all rows will be deleted from the table while 
+preserving the schema and structure. This function modifies the input 
+table in place and returns the modified table object.  Aliased as `truncate_table`.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.table import delete_rows
+
+gpkg = GeoPackage('/some/path/world_tables.gpkg')
+source = gpkg['admin']
+
+delete_rows(source, where_clause="""ISO_CC = 'BR'""")
+```
+
+### `get_count`
+Returns the number of rows in a table or feature class.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.table import get_count
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+count = get_count(source)
+print(count)
+# 12950
+```
