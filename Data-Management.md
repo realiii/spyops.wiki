@@ -79,6 +79,60 @@ print(source.extent)
 ```
 
 ## Fields
+### `add_field`
+Adds one or more fields to an existing feature class or table. Field definitions 
+can be provided as a list of `Field` and / or derived from the fields of existing
+tables and / or feature classes.  If field names are repeated, only the first
+definition is used.
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from spyops.management.fields import add_field
+
+gpkg = GeoPackage('/some/path/world_tables.gpkg')
+admin = gpkg['admin']
+
+gpkg = GeoPackage('/some/path/ntdb_zm_small.gpkg')
+source = gpkg['hydro_a']
+
+fields = [Field(name='STATUS', data_type=FieldType.text), 
+          Field(name='YEAR', data_type=FieldType.integer)]
+add_field(source, fields=fields, elements=[admin])
+```
+
+### `calculate_field`
+Updates an existing field for rows in a table / feature class using a SQL
+expression. The expression must be valid SQL for SQLite. Other columns can be 
+referenced and SQLite functions can be used. The where_clause is used to 
+limit which rows are updated.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.fields import calculate_field
+
+gpkg = GeoPackage('/some/path/data.gpkg')
+source = gpkg['roads_l']
+
+# set SPEED = 50 where CLASS = 'PRIMARY'
+calculate_field(source, field='SPEED', expression='50', 
+                where_clause="""CLASS = 'PRIMARY'""")
+```
+
+### `delete_field`
+Deletes one or more fields from a table or feature class.  Field can be specified
+as a single field, single field name, list of names, or list of 
+`Field` objects.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.fields import delete_field
+
+gpkg = GeoPackage('/some/path/data.gpkg')
+source = gpkg['hydro_a']
+
+delete_field(source, fields=['STATUS', 'YEAR'])
+```
 
 ## General
 
