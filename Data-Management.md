@@ -9,7 +9,7 @@ input feature class in place and returns the modified feature class object.
 from fudgeo import GeoPackage
 from spyops.management.features import delete_features
 
-gpkg = GeoPackage('/some/path/ntdb_zm_small.gpkg')
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
 
 delete_features(source, where="""ENTITY_NAME = 'Lake, isolated'""")
@@ -24,7 +24,7 @@ feature class to track the original feature identifier.
 from fudgeo import GeoPackage, FeatureClass
 from spyops.management.features import multipart_to_singlepart
 
-gpkg = GeoPackage('/some/path/ntdb_zm_small.gpkg')
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['structures_zm_ma']
 
 # output will be single-part features
@@ -68,7 +68,7 @@ in place and returns the modified feature class object.
 from fudgeo import GeoPackage
 from spyops.management.feature_class import recalculate_feature_class_extent
 
-gpkg = GeoPackage('/some/path/ntdb_zm_small.gpkg')
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
 print(source.extent)
 # (nan, nan, nan, nan)
@@ -93,7 +93,7 @@ from spyops.management.fields import add_field
 gpkg = GeoPackage('/some/path/world_tables.gpkg')
 admin = gpkg['admin']
 
-gpkg = GeoPackage('/some/path/ntdb_zm_small.gpkg')
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
 
 fields = [Field(name='STATUS', data_type=FieldType.text), 
@@ -128,7 +128,7 @@ as a single field, single field name, list of names, or list of
 from fudgeo import GeoPackage
 from spyops.management.fields import delete_field
 
-gpkg = GeoPackage('/some/path/data.gpkg')
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
 
 delete_field(source, fields=['STATUS', 'YEAR'])
