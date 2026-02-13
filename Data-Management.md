@@ -96,9 +96,26 @@ admin = gpkg['admin']
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
 
-fields = [Field(name='STATUS', data_type=FieldType.text), 
-          Field(name='YEAR', data_type=FieldType.integer)]
+fields = [Field(name='STATUS', data_type=FieldType.text, alias='Quality Assurance Status'), 
+          Field(name='YEAR', data_type=FieldType.integer, alias='Aerial Photo Year')]
 add_field(source, fields=fields, elements=[admin])
+```
+### `alter_field`
+Change the name of a field, add / update the alias name for a field, or add / update
+a field comment (longer description).
+
+```python
+from fudgeo import Field, GeoPackage
+from spyops.management.fields import alter_field
+from spyops.shared.enumeration import FieldProperty
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+new_name = 'DATA_SOURCE_NAME'
+alter_field(source, field='DATANAME', value=new_name)
+alter_field(source, field=new_name, field_property=FieldProperty.ALIAS, 
+            value='Data Source Name')
 ```
 
 ### `calculate_field`
