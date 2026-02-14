@@ -12,7 +12,7 @@ from spyops.management.features import delete_features
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
 
-delete_features(source, where="""ENTITY_NAME = 'Lake, isolated'""")
+delete_features(source, where_clause="""ENTITY_NAME = 'Lake, isolated'""")
 ```
 
 ### `multipart_to_singlepart`
