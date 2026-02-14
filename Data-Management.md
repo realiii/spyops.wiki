@@ -121,7 +121,7 @@ alter_field(source, field=new_name, field_property=FieldProperty.ALIAS,
 ### `calculate_field`
 Updates an existing field for rows in a table / feature class using a SQL
 expression. The expression must be valid SQL for SQLite. Other columns can be 
-referenced and SQLite functions can be used. The where_clause is used to 
+referenced and SQLite functions can be used. The where clause is used to 
 limit which rows are updated.
 
 ```python
