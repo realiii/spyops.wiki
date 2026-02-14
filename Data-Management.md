@@ -1,4 +1,19 @@
 ## Features
+### `copy_features`
+Copies features from one feature class to another using an optional where clause.
+
+```python
+from fudgeo import GeoPackage, FeatureClass
+from spyops.management.features import copy_features
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['structures_a']
+target = FeatureClass(geopackage=gpkg, name='copy_structures_a')
+
+fc = copy_features(source, target=target, 
+                   where_clause="""ENTITY = 'Golf course' AND VALIDATE = 1987""")
+```
+
 ### `delete_features`
 Deletes features from a feature class based on an optional where clause.
 If no where clause is provided, all features will be deleted from the feature
