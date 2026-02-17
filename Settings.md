@@ -109,7 +109,7 @@ with (Swap(Setting.OUTPUT_COORDINATE_SYSTEM, output_crs),
 ```
 
 If no `geographic_transformations` are specified then a "best guess" will be made as to the transformation needed.
-The "best guess" is "best" based on `pyroj` determiniation and if this does not exist (for example, a grid file is 
+The "best guess" is "best" based on `pyroj` determination and if this does not exist (for example, a grid file is 
 missing) then the first transformation in the list of available transformations is used.
 
 ### Extent
