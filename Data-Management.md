@@ -1,4 +1,28 @@
 ## Features
+### `add_xy_coordinates`
+Adds `POINT_X` and `POINT_Y` fields to a feature class.  Adds a `POINT_Z` field
+when the feature class is Z enabled and `POINT_M` field when the feature class is 
+M enabled.  If the feature class already contains these fields, then the values 
+in these fields will be updated.
+
+XY and Z values will be in the coordinate system of the feature class or
+the output coordinate system when set.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management.features import add_xy_coordinates
+from spyops.shared.enumeration import WeightOption
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+
+# NOTE two dimensional based centroid
+add_xy_coordinates(gpkg['transmission_l'], weight_option=WeightOption.TWO_D)
+
+# NOTE Z dimension used when determining centroid, best for 3D 
+#  features and features with vertical sections
+add_xy_coordinates(gpkg['transmission_z_l'], weight_option=WeightOption.THREE_D)
+```
+
 ### `copy_features`
 Copies features from one feature class to another using an optional where clause.
 
