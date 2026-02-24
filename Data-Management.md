@@ -22,6 +22,35 @@ add_xy_coordinates(gpkg['transmission_l'], weight_option=WeightOption.TWO_D)
 add_xy_coordinates(gpkg['transmission_z_l'], weight_option=WeightOption.THREE_D)
 ```
 
+### `calculate_geometry_attributes`
+Calculates geometry attributes for a feature class.  Options vary based on
+the geometry type and dimensionality of the geometry, that is, does the
+geometry have Z and / or M values.  Geometry attributes will be
+calculated using the feature class's coordinate reference system
+or the output coordinate system when set.
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from pyproj import CRS
+from spyops.environment import Setting
+from spyops.environment.context import Swap
+from spyops.management import (
+    calculate_geometry_attributes, GeometryAttribute, LengthUnit)
+
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_l']
+
+field = Field('LENGTH', data_type=FieldType.real)
+source.add_field([field])
+
+with Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(2955)):
+    calculate_geometry_attributes(
+        source, field=field, geometry_attribute=GeometryAttribute.LENGTH, 
+        length_unit=LengthUnit.FOOT_US)
+```
+
 ### `copy_features`
 Copies features from one feature class to another using an optional where clause.
 
