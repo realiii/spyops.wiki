@@ -4,7 +4,7 @@ Settings can be used globally or on a specific function call using context manag
 The default for `spyops` is to avoid overwriting existing GeoPackages, Feature Classes, and Tables.  
 
 ```python
-from spyops.analysis.extract import clip
+from spyops.analysis import clip
 from spyops.environment import ANALYSIS_SETTINGS, Setting
 from spyops.environment.context import Swap
 
@@ -24,7 +24,7 @@ feature class.  The default is `None`, which means that the `target` feature cla
 
 ```python
 from pyproj import CRS
-from spyops.analysis.extract import clip
+from spyops.analysis import clip
 from spyops.environment import ANALYSIS_SETTINGS, Setting
 from spyops.environment.context import Swap
 
@@ -78,7 +78,7 @@ prefered when performing coordinate transformations.
 
 ```python
 from pyproj import CRS, Transformer
-from spyops.analysis.extract import clip
+from spyops.analysis import clip
 from spyops.crs.transform import get_transforms
 from spyops.crs.util import crs_from_srs
 from spyops.environment import ANALYSIS_SETTINGS, Setting
@@ -121,7 +121,7 @@ using bounds or a polygon.
 ```python
 from pyproj import CRS
 from shapely.creation import box
-from spyops.analysis.overlay import erase
+from spyops.analysis import erase
 from spyops.environment import ANALYSIS_SETTINGS, Extent, Setting
 from spyops.environment.context import Swap
 
@@ -141,7 +141,7 @@ The default for `xy_tolerance` is `None`, for the most part it is recommended to
 specific reason to change it, for example, if dealing with some dirty data or need to downgrade the data fidelity.
 
 ```python
-from spyops.analysis.extract import clip
+from spyops.analysis import clip
 from spyops.environment import ANALYSIS_SETTINGS, Setting
 from spyops.environment.context import Swap
 
@@ -176,7 +176,7 @@ feature class regardless of the M and Z settings in the input feature classes.  
 `OutputMOption.DISABLED` / `OutputZOption.DISABLED` will remove M and Z values from the output feature class.
 
 ```python
-from spyops.analysis.extract import clip
+from spyops.analysis import clip
 from spyops.environment import ANALYSIS_SETTINGS, Setting
 from spyops.environment.context import Swap
 from spyops.environment.enumeration import OutputMOption, OutputZOption
@@ -201,7 +201,7 @@ The `scratch_workspace` setting is used to specify a workspace for temporary res
 ### Current Workspace
 ```python
 from fudgeo import GeoPackage, FeatureClass
-from spyops.analysis.extract import clip
+from spyops.analysis import clip
 from spyops.environment import ANALYSIS_SETTINGS, Setting
 from spyops.environment.context import Swap
 

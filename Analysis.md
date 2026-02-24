@@ -5,7 +5,7 @@ features are cut along the edges of the operator polygons.
 
 ```python
 from fudgeo import GeoPackage, FeatureClass, MemoryGeoPackage
-from spyops.analysis.extract import clip
+from spyops.analysis import clip
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 mem = MemoryGeoPackage.create()
@@ -23,7 +23,7 @@ write results to a target feature class.  Aliased as `extract_features`.
 
 ```python
 from fudgeo import GeoPackage, FeatureClass
-from spyops.analysis.extract import select
+from spyops.analysis import select
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['structures_a']
@@ -38,7 +38,7 @@ values from the specified field to name the output feature classes.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.analysis.extract import split
+from spyops.analysis import split
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -53,7 +53,7 @@ Split an input table or feature class by groups of attributes.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.analysis.extract import split_by_attributes
+from spyops.analysis import split_by_attributes
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['transmission_l']
@@ -68,7 +68,7 @@ write results to a target table.  Aliased as `extract_rows`.
 
 ```python
 from fudgeo import GeoPackage, Table
-from spyops.analysis.extract import table_select
+from spyops.analysis import table_select
 
 gpkg = GeoPackage('/some/path/world_tables.gpkg')
 source = gpkg['cities']
@@ -85,7 +85,7 @@ operator feature class.
 
 ```python
 from fudgeo import GeoPackage, FeatureClass, MemoryGeoPackage
-from spyops.analysis.overlay import erase
+from spyops.analysis import erase
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 mem = MemoryGeoPackage.create()
@@ -104,8 +104,8 @@ with attributes from the operator feature class.
 
 ```python
 from fudgeo import GeoPackage, FeatureClass
-from spyops.analysis.overlay import intersect
-from spyops.shared.enumeration import AlgorithmOption, AttributeOption, OutputTypeOption
+from spyops.analysis import (
+    intersect, AlgorithmOption, AttributeOption, OutputTypeOption)
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -134,8 +134,8 @@ with attributes from the operator feature class.
 
 ```python
 from fudgeo import GeoPackage, FeatureClass
-from spyops.analysis.overlay import symmetrical_difference
-from spyops.shared.enumeration import AlgorithmOption, AttributeOption
+from spyops.analysis import (
+    symmetrical_difference, AlgorithmOption, AttributeOption)
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -165,8 +165,8 @@ class. Only polygon geometry types are supported.
 
 ```python
 from fudgeo import GeoPackage, FeatureClass
-from spyops.analysis.overlay import union
-from spyops.shared.enumeration import AlgorithmOption, AttributeOption
+from spyops.analysis import (
+    union, AlgorithmOption, AttributeOption)
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']

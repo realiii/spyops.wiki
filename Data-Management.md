@@ -10,8 +10,7 @@ the output coordinate system when set.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.features import add_xy_coordinates
-from spyops.shared.enumeration import WeightOption
+from spyops.management import add_xy_coordinates, WeightOption
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 
@@ -28,7 +27,7 @@ Copies features from one feature class to another using an optional where clause
 
 ```python
 from fudgeo import GeoPackage, FeatureClass
-from spyops.management.features import copy_features
+from spyops.management import copy_features
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['structures_a']
@@ -46,7 +45,7 @@ input feature class in place and returns the modified feature class object.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.features import delete_features
+from spyops.management import delete_features
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -61,7 +60,7 @@ feature class to track the original feature identifier.
 
 ```python
 from fudgeo import GeoPackage, FeatureClass
-from spyops.management.features import multipart_to_singlepart
+from spyops.management import multipart_to_singlepart
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['structures_zm_ma']
@@ -85,7 +84,7 @@ from fudgeo import Field, GeoPackage
 from fudgeo.enumeration import FieldType, ShapeType
 from pyproj import CRS
 from spyops.crs.util import srs_from_crs
-from spyops.management.feature_class import create_feature_class
+from spyops.management import create_feature_class
 
 gpkg = GeoPackage('/some/path/data.gpkg')
 srs = srs_from_crs(CRS(4326))
@@ -105,7 +104,7 @@ in place and returns the modified feature class object.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.feature_class import recalculate_feature_class_extent
+from spyops.management import recalculate_feature_class_extent
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -127,7 +126,7 @@ definition is used.
 ```python
 from fudgeo import Field, GeoPackage
 from fudgeo.enumeration import FieldType
-from spyops.management.fields import add_field
+from spyops.management import add_field
 
 gpkg = GeoPackage('/some/path/world_tables.gpkg')
 admin = gpkg['admin']
@@ -145,8 +144,7 @@ a field comment (longer description).
 
 ```python
 from fudgeo import Field, GeoPackage
-from spyops.management.fields import alter_field
-from spyops.shared.enumeration import FieldProperty
+from spyops.management import alter_field, FieldProperty
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -165,7 +163,7 @@ limit which rows are updated.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.fields import calculate_field
+from spyops.management import calculate_field
 
 gpkg = GeoPackage('/some/path/data.gpkg')
 source = gpkg['roads_l']
@@ -182,7 +180,7 @@ as a single field, single field name, list of names, or list of
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.fields import delete_field
+from spyops.management import delete_field
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -200,7 +198,7 @@ preserving the structure and content.
 
 ```python
 from fudgeo import FeatureClass, GeoPackage
-from spyops.management.general import copy
+from spyops.management import copy
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -213,7 +211,7 @@ Delete tables and feature classes from a GeoPackage.  This is permanent deletion
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.general import delete
+from spyops.management import delete
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 delete(['hydro_a', 'hydro_zm_a'])
@@ -230,7 +228,7 @@ large datasets.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.indexes import add_attribute_index
+from spyops.management import add_attribute_index
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -247,7 +245,7 @@ a feature class is added to a GeoPackage.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.indexes import add_spatial_index
+from spyops.management import add_spatial_index
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -260,7 +258,7 @@ Deletes an attribute index from a table or feature class.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.indexes import remove_attribute_index
+from spyops.management import remove_attribute_index
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -273,7 +271,7 @@ Deletes a spatial index from a feature class.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.indexes import remove_spatial_index
+from spyops.management import remove_spatial_index
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
@@ -290,7 +288,7 @@ If no fields are specified the table will only contain primary key field.
 ```python
 from fudgeo import Field, GeoPackage
 from fudgeo.enumeration import FieldType
-from spyops.management.table import create_table
+from spyops.management import create_table
 
 gpkg = GeoPackage('/some/path/data.gpkg')
 
@@ -311,7 +309,7 @@ table in place and returns the modified table object.  Aliased as `truncate_tabl
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.table import delete_rows
+from spyops.management import delete_rows
 
 gpkg = GeoPackage('/some/path/world_tables.gpkg')
 source = gpkg['admin']
@@ -324,7 +322,7 @@ Returns the number of rows in a table or feature class.
 
 ```python
 from fudgeo import GeoPackage
-from spyops.management.table import get_count
+from spyops.management import get_count
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
