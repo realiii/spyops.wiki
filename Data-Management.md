@@ -38,7 +38,6 @@ from spyops.environment.context import Swap
 from spyops.management import (
     calculate_geometry_attributes, GeometryAttribute, LengthUnit)
 
-
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['transmission_l']
 
@@ -49,6 +48,56 @@ with Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(2955)):
     calculate_geometry_attributes(
         source, field=field, geometry_attribute=GeometryAttribute.LENGTH, 
         length_unit=LengthUnit.FOOT_US)
+```
+
+### `check_geometry`
+Check geometries in a feature class for errors.  The checks performed vary
+based on the geometry type and dimensionality of the geometry, that is,
+whether the geometry is a point, line, or polygon, and whether it has Z
+values and M values.  The results are written to a table.
+
+It is ok to specify a check option that does not apply to the geometry,
+it will be ignored.  The following checks are available:
+
+- **EXTENT**: checks if the feature class extent is set and if it is, then this
+  is compared to the geometry extent
+- **EMPTY**: checks if the geometry is empty
+- **EMPTY_PART**: checks if any part of the geometry is empty, this is applied
+  to multipart geometries only
+- **EMPTY_POINT**: checks if any point in the geometry is empty
+- **POINT_COUNT**: checks if the number of points in the geometry is valid,
+  for line strings this is 2 and for polygons this is 3
+- **EMPTY_RING**: checks if any ring in a polygon geometry is empty
+- **ORIENTATION**: checks if the polygon geometry has a valid orientation
+- **UNCLOSED**: checks if the polygon geometry is closed
+- **SELF_INTERSECTION**: checks if the polygon geometry has self-intersections
+- **OUTSIDE_RING**: checks if the polygon geometry has rings that are
+  outside the exterior ring
+- **OVERLAP_RING**: checks if the polygon geometry has rings that overlap
+- **NAN_Z**: checks if the geometry has any Z values that are NaN
+- **NAN_M**: checks if the geometry has any M values that are NaN
+- **REPEATED_XY**: checks if the geometry has any repeated XY coordinates, the
+  xy tolerance is used to determine if two points are considered the same,
+  if not set, then the xy tolerance is set 1e-8
+- **REPEATED_M**: checks if the geometry has any repeated M values
+- **MISMATCH_Z**: checks if the geometry has different Z values for the same XY
+- **MISMATCH_M**: checks if the geometry has different M values for the same XY
+
+The default checks are: EXTENT, EMPTY, EMPTY_PART, EMPTY_RING, EMPTY_POINT,
+NAN_Z, NAN_M, REPEATED_XY, REPEATED_M, MISMATCH_Z, and MISMATCH_M.
+
+```python
+from fudgeo import GeoPackage, Table
+from spyops.management import GeometryCheck, check_geometry
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_zm_l']
+
+# use OR operator to combine checks to be performed
+options = GeometryCheck.EMPTY | GeometryCheck.EMPTY_POINT | GeometryCheck.NAN_Z
+
+target = Table(geopackage=gpkg, name='cg_results')
+check_geometry(source, target=target, check_options=options, xy_tolerance=1e-6)
 ```
 
 ### `copy_features`
