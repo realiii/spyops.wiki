@@ -183,6 +183,36 @@ source = gpkg['structures_zm_ma']
 repair_geometry(source, drop_empty=False)
 ```
 
+### `xy_table_to_point`
+Converts a table with XY coordinates into a point feature class.  Optionally
+allows for Z and / or M values to be added to each point.  The input fields
+for XY (and Z / M) must be numeric, fields from the input table will be
+added to the output feature class.
+
+The output feature class will be in the specified coordinate reference
+system or will be transformed to from the specified coordinate reference
+into the analysis settings output coordinate reference system.
+
+```python
+from fudgeo import GeoPackage, FeatureClass
+from pyproj import CRS
+from spyops.environment import Extent, Setting
+from spyops.environment.context import Swap
+from spyops.management import xy_table_to_point
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['xyzm_table']
+
+crs = CRS(4617)
+target = FeatureClass(geopackage=gpkg, name='out_points')
+
+with (Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(32611)),
+      Swap(Setting.EXTENT, Extent.from_bounds(-114, 50, -113, 51, crs=crs))):
+    fc = xy_table_to_point(
+        source, target=target, coordinate_system=crs,
+        x_field='x_coord', y_field='y_coord')
+```
+
 ## Feature Class
 ### `create_feature_class`
 Creates a new feature class in a GeoPackage with a specified geometry type,
