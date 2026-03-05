@@ -180,7 +180,7 @@ from spyops.management import repair_geometry
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['structures_zm_ma']
 
-multipart_to_singlepart(source, drop_empty=False)
+repair_geometry(source, drop_empty=False)
 ```
 
 ## Feature Class
