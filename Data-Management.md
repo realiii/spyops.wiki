@@ -213,6 +213,34 @@ with (Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(32611)),
         x_field='x_coord', y_field='y_coord')
 ```
 
+### `xy_to_line`
+Converts a table with Start XY and End XY coordinates into a line feature
+class.  The input fields for XY must be numeric, fields from the input
+table will be added to the output feature class.  The output feature
+class will be in the specified coordinate reference system.
+
+The line type option determines the type of line that is created.  The
+point count specifies the number of additional points to be created
+along the line in addition to the start and end points.
+
+
+```python
+from fudgeo import GeoPackage, FeatureClass
+from pyproj import CRS
+from spyops.management import xy_to_line, LineTypeOption
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['line_xy_table']
+
+target = FeatureClass(geopackage=gpkg, name='out_lines')
+
+crs = CRS(4617)
+fc = xy_to_line(source, target=target, coordinate_system=crs, 
+                start_x_field='start_x', start_y_field='start_y', 
+                end_x_field='end_x', end_y_field='end_y', 
+                line_type=LineTypeOption.GEODESIC, point_count=5)
+```
+
 ## Feature Class
 ### `create_feature_class`
 Creates a new feature class in a GeoPackage with a specified geometry type,
