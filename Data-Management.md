@@ -386,6 +386,24 @@ gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 delete(['hydro_a', 'hydro_zm_a'])
 ```
 
+## Generalization
+### `dissolve`
+Aggregate features based on one or more group fields and optionally
+generate statistics for attributes.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import Average, Concatenate, dissolve
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+target = FeatureClass(geopackage=gpkg, name='dis_hydro_a')
+
+fields = 'ENTITY', 'ENTITY_NAME', 'DATANAME'
+statistics = Average('ACCURACY'), Concatenate('CODE')
+
+dissolve('hydro_a', target=target, group_fields=fields, statistics=statistics)
+```
+
 ## Indexes
 ### `add_attribute_index`
 Creates an attribute index on one or more fields in a table or feature class to
