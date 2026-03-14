@@ -383,6 +383,7 @@ from fudgeo import GeoPackage
 from spyops.management import delete
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+
 delete(['hydro_a', 'hydro_zm_a'])
 ```
 
