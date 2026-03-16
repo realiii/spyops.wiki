@@ -380,11 +380,14 @@ Delete tables and feature classes from a GeoPackage.  This is permanent deletion
 
 ```python
 from fudgeo import GeoPackage
+from spyops.environment import Setting
+from spyops.environment.context import Swap
 from spyops.management import delete
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 
-delete(['hydro_a', 'hydro_zm_a'])
+with Swap(Setting.CURRENT_WORKSPACE, gpkg):
+    delete(['hydro_a', 'hydro_zm_a'])
 ```
 
 ## Generalization
@@ -394,6 +397,8 @@ generate statistics for attributes.
 
 ```python
 from fudgeo import FeatureClass, GeoPackage
+from spyops.environment import Setting
+from spyops.environment.context import Swap
 from spyops.management import Average, Concatenate, dissolve
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
@@ -402,7 +407,8 @@ target = FeatureClass(geopackage=gpkg, name='dis_hydro_a')
 fields = 'ENTITY', 'ENTITY_NAME', 'DATANAME'
 statistics = Average('ACCURACY'), Concatenate('CODE')
 
-dissolve('hydro_a', target=target, group_fields=fields, statistics=statistics)
+with Swap(Setting.CURRENT_WORKSPACE, gpkg):
+    dissolve('hydro_a', target=target, group_fields=fields, statistics=statistics)
 ```
 
 ## Indexes
