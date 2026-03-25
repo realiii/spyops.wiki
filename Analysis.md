@@ -186,3 +186,118 @@ target = FeatureClass(geopackage=gpkg, name='sh_union_classic_a')
 fc = union(source, operator=operator, target=target, 
            algorithm_option=AlgorithmOption.CLASSIC)
 ```
+
+
+## Proximity
+### `buffer`
+Create polygons that are a specified distance around the input features.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.analysis import (
+    BufferTypeOption, DecimalDegrees, DissolveOption,
+    EndOption, Meters, SideOption, buffer)
+
+gpkg = GeoPackage('../world_features.gpkg')
+
+# buffer each polygon feature by distance stored in the LIN_UNIT field
+source = gpkg['admin_a']
+target = FeatureClass(geopackage=gpkg, name='buffered_admin_a')
+areas = buffer(source, target=target, distance='LIN_UNIT')
+
+# buffer each line feature by 250 meters on the right side of the line,
+# group based on ISO_CC and RANK fields and dissolve based on the grouping
+# buffers are calculated using geodesic techniques
+source = gpkg['roads_l']
+target = FeatureClass(geopackage=gpkg, name='grouped_roads_l')
+grouped = buffer(
+    source, target=target, distance=Meters(250),
+    buffer_type=BufferTypeOption.GEODESIC, dissolve_option=DissolveOption.LIST,
+    group_fields=['ISO_CC', 'RANK'], side_option=SideOption.RIGHT,
+    end_option=EndOption.FLAT)
+
+# buffer each point feature by 1 degree, dissolve all features into one polygon
+source = gpkg['airports_p']
+target = FeatureClass(geopackage=gpkg, name='circles_airport_p')
+single = buffer(
+    source, target=target, distance=DecimalDegrees(1),
+    dissolve_option=DissolveOption.ALL)
+```
+
+The `distance` parameter can be input as a `LinearUnit`, `DecimalDegrees` or a `Field`.  The
+following units are supported as input to `distance`:
+
+- `DecimalDegrees` (aliased as `Degrees`)
+- `FeetInternational` (aliased as `Feet`)
+- `FeetUS` (aliased as `USSurveyFeet`)
+- `Kilometers` (aliased as `Kilometres`)
+- `Meters` (aliased as `Metres`)
+- `MilesInternational` (aliased as `Miles`)
+- `MilesUS` (aliased as `USSurveyMiles` and `StatuteMiles`)
+- `NauticalMilesInternational` (aliased as `NauticalMiles`)
+- `NauticalMilesUS` (aliased as `USNauticalMiles`)
+- `YardsInternational` ate (aliased as `Yards`)
+- `YardsUS` (aliased as `USSurveyYards`)
+
+
+When the `distance` is specified using a `Field` (or the name of a field) then the `Field` must
+have a numeric or text data type.  When the `Field` is numeric then the `distance` will be
+interpreted as being the same units as the input feature class. For example, in a feature 
+class with a Geographic Coordinthate System (GCS) the value of `0.1` in the `distance` field
+will be interpreted as `0.1 Decimal Degrees` and translated to `DecimalDegrees(0.1)`. 
+
+When the `Field` data type is text then the values in the field will be parsed into units. 
+For example, the value of `1000 m` in the `distance` field will be translated to `Meters(1000)`.
+The following unit names are supported:
+
+- `DecimalDegrees`: dd, decimal degree, decimal degrees, decimal_degree, decimal_degrees, decimaldegree, decimaldegrees, deg, degree, degrees
+- `FeetInternational`: feet, feet int, feet international, feet_int, feet_international, feetint, feetinternational, foot, foot int, foot international, foot_int, foot_international, footint, footinternational, ft
+- `FeetUS`: feet us, feet_us, feetus, foot us, foot_us, footus, us feet, us foot, us survey feet, us survey foot, us_feet, us_foot, us_survey_feet, us_survey_foot, usfeet, usfoot, ussurveyfeet, ussurveyfoot
+- `Kilometers`: kilometer, kilometers, kilometre, kilometres, km, kms
+- `Meters`: m, meter, meters, metre, metres, ms
+- `MilesInternational`: mi, mile, mile int, mile international, mile_int, mile_international, mileint, mileinternational, miles, miles int, miles international, miles_int, miles_international, milesint, milesinternational, statute mile, statute miles, statute_mile, statute_miles, statutemile, statutemiles
+- `MilesUS`: mile us, mile_us, miles us, miles_us, milesus, mileus, us mile, us miles, us survey mile, us survey miles, us_mile, us_miles, us_survey_mile, us_survey_miles, usmile, usmiles, ussurveymile, ussurveymiles
+- `NauticalMilesInternational`: nautical mile, nautical mile international, nautical miles, nautical miles international, nautical_mile, nautical_mile_international, nautical_miles, nautical_miles_international, nauticalmile, nauticalmileinternational, nauticalmiles, nauticalmilesinternational, nm
+- `NauticalMilesUS`: nautical mile us, nautical miles us, nautical_mile_us, nautical_miles_us, nauticalmilesus, nauticalmileus, us nautical mile, us nautical miles, us_nautical_mile, us_nautical_miles, usnauticalmile, usnauticalmiles
+- `YardsInternational`: yard, yard int, yard international, yard_int, yard_international, yardint, yardinternational, yards, yards int, yards international, yards_int, yards_international, yardsint, yardsinternational, yd, yds
+- `YardsUS`: us survey yard, us survey yards, us yard, us yards, us_survey_yard, us_survey_yards, us_yard, us_yards, ussurveyyard, ussurveyyards, usyard, usyards, yard us, yard_us, yards us, yards_us, yardsus, yardus
+
+
+The `buffer_type` option will be honored or ignored depending on the feature class 
+coordinate reference system (CRS) and input `distance` type (Angular and/or Linear).
+
+| Buffer Type | CRS | Angular | Linear | Mode     | Notes                                                             |
+|-------------|-----|---------|--------|----------|-------------------------------------------------------------------|
+| Geodesic    | GCS | Y       | N      | Geodesic | Equivalent distance calculated in meters for each feature         |
+| Geodesic    | PCS | Y       | N      | Geodesic | Equivalent distance calculated in meters for each feature         |
+| Planar      | GCS | Y       | N      | Planar   | Decimal Degree distance applied as is to each feature             |
+| Planar      | PCS | Y       | N      | Geodesic | Equivalent distance calculated in meters for each feature         |
+| Geodesic    | GCS | N       | Y      | Geodesic | Distance converted to meter, applied in an equidistant projection |
+| Geodesic    | PCS | N       | Y      | Geodesic | Distance converted to meter, applied in an equidistant projection |
+| Planar      | GCS | N       | Y      | Geodesic | Distance converted to meter, applied in an equidistant projection |
+| Planar      | PCS | N       | Y      | Planar   | Distance converted to CRS units, applied in feature class CRS     |
+| Geodesic    | GCS | Y       | Y      | Geodesic | Distance type mix, calculates distance for use in Geodesic        |
+| Geodesic    | PCS | Y       | Y      | Geodesic | Distance type mix, calculates distance for use in Geodesic          |
+| Planar      | GCS | Y       | Y      | Geodesic | Distance type mix, calculates distance for use in Geodesic          |
+| Planar      | PCS | Y       | Y      | Geodesic | Distance type mix, calculates distance for use in Geodesic          |
+
+
+There are three possibilities for the `dissolve_option` parameter:
+
+- `NONE` - each input feature gets its own output buffer (default)
+- `LIST` - features are dissolved into groups based on the `group_fields` parameter
+- `ALL` - dissolves all features into one feature
+
+
+Support for `side_option` values varies by geometry type:
+
+- `FULL` - buffer is created that surrounds the input feature, applies to all geometry types (default)
+- `LEFT` - buffer is created on the topological left side only, applies to line features only
+- `RIGHT` - buffer is created on the topological right side only, applies to line features only
+- `ONLY_OUTSIDE` - the input feature is excluded from the output buffer, applies to polygons only
+
+The `end_option` values available are:
+
+- `ROUND` - rounded ends (default)
+- `FLAT` - flat ends, available for all geometry types but only useful for line features
+- `SQUARE` - squared ends
