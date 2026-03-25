@@ -410,6 +410,30 @@ statistics = Average('ACCURACY'), Concatenate('CODE')
 with Swap(Setting.CURRENT_WORKSPACE, gpkg):
     dissolve('hydro_a', target=target, group_fields=fields, statistics=statistics)
 ```
+The `statistics` parameter is optional, it is used to specify the statistics to be 
+calculated on attributes from the feature class.  The fields used for statistics 
+do not need to be part of those specified for `group_fields`.  
+
+The following statistics are supported for numeric fields:
+
+- `Average` (aliased as `Avg` and `Mean`)
+- `Median`
+- `Minimum` (aliased as `Min`)
+- `Maximum` (aliased as `Max`)
+- `Range`
+- `StandardDeviation` (aliased as `StdDev`)
+- `Variance` (aliased as `Var`)
+- `Summation` (aliased as `Sum`)
+
+And the following statistics are supported for all field types:
+
+- `Mode`
+- `First`
+- `Last`
+- `Count`
+- `Unique`
+- `Concatenate` (aliased as `Concat`)
+
 
 ## Indexes
 ### `add_attribute_index`
