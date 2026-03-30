@@ -498,6 +498,21 @@ remove_spatial_index(source)
 ```
 
 ## Table
+### `copy_rows`
+Copy rows from a table using a where clause (optional) and 
+write results to a target table.  
+
+```python
+from fudgeo import GeoPackage, Table
+from spyops.management import copy_rows
+
+gpkg = GeoPackage('/some/path/world_tables.gpkg')
+source = gpkg['cities']
+target = Table(geopackage=gpkg, name='cities_peru')
+
+tbl = copy_rows(source, target=target, where_clause="""FIPS_CNTRY = 'PE'""")
+```
+
 ### `create_table`
 Creates a new table in the GeoPackage with the specified name and schema.
 The function initializes an empty table with the provided schema definition. 
