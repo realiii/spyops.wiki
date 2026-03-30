@@ -301,3 +301,37 @@ The `end_option` values available are:
 - `ROUND` - rounded ends (default)
 - `FLAT` - flat ends, available for all geometry types but only useful for line features
 - `SQUARE` - squared ends
+
+
+### `multiple_buffer`
+Generate polygons around the input features using the input distances.  The
+polygons can be created as overlapping or non-overlapping. For polygon feature 
+classes the input feature can be removed from the buffer by using the 
+`only_outside` option set to `True`.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.analysis import BufferTypeOption, DistanceUnit, multiple_buffer
+
+gpkg = GeoPackage('../world_features.gpkg')
+
+source = gpkg['admin_a']
+target = FeatureClass(geopackage=gpkg, name='buffered_admin_a')
+# buffer each polygon feature by distances in kilometers, negative distances
+# will buffer the feature inside the polygon
+distances = [-20, -10, 0, 10, 20, 35, 50]
+rings = multiple_buffer(
+    source, target=target, field_name='BUFF_DIST', 
+    distance_unit=DistanceUnit.KILOMETERS, distances=distances,  
+    buffer_type=BufferTypeOption.GEODESIC,
+    overlapping=False, only_outside=True)
+
+
+source = gpkg['airports_p']
+target = FeatureClass(geopackage=gpkg, name='circles_airport_p')
+# buffer each point by distances in miles
+rings = multiple_buffer(
+    source, target=target, distance_unit=DistanceUnit.MILES, distances=[20, 35, 50],  
+    buffer_type=BufferTypeOption.GEODESIC, overlapping=False)
+```
