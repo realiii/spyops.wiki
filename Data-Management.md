@@ -42,7 +42,7 @@ gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['transmission_l']
 
 field = Field('LENGTH', data_type=FieldType.real)
-source.add_field([field])
+source.add_fields([field])
 
 with Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(2955)):
     calculate_geometry_attributes(
