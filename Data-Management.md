@@ -111,8 +111,8 @@ gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['structures_a']
 target = FeatureClass(geopackage=gpkg, name='copy_structures_a')
 
-fc = copy_features(source, target=target, 
-                   where_clause="""ENTITY = 'Golf course' AND VALIDATE = 1987""")
+where_clause = """ENTITY = 'Golf course' AND VALIDATE = 1987"""
+fc = copy_features(source, target=target, where_clause=where_clause)
 ```
 
 ### `delete_features`
