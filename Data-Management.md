@@ -390,6 +390,18 @@ with Swap(Setting.CURRENT_WORKSPACE, gpkg):
     delete(['hydro_a', 'hydro_zm_a'])
 ```
 
+### `rename`
+Renames a table or feature class in a GeoPackage.
+
+```python
+from spyops.management import rename
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+fc = rename(source, name='hydrology_a')
+```
+
 ## Generalization
 ### `dissolve`
 Aggregate features based on one or more group fields and optionally
