@@ -47,7 +47,7 @@ source.add_field([field])
 with Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(2955)):
     calculate_geometry_attributes(
         source, field=field, geometry_attribute=GeometryAttribute.LENGTH, 
-        length_unit=LengthUnit.FOOT_US)
+        length_unit=LengthUnit.FEET_US)
 ```
 
 ### `check_geometry`
