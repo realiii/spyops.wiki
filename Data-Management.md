@@ -97,7 +97,7 @@ source = gpkg['transmission_zm_l']
 options = GeometryCheck.EMPTY | GeometryCheck.EMPTY_POINT | GeometryCheck.NAN_Z
 
 target = Table(geopackage=gpkg, name='cg_results')
-check_geometry(source, target=target, check_options=options, xy_tolerance=1e-6)
+tbl = check_geometry(source, target=target, check_options=options, xy_tolerance=1e-6)
 ```
 
 ### `copy_features`
