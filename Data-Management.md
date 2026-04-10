@@ -131,6 +131,22 @@ source = gpkg['hydro_a']
 delete_features(source, where_clause="""ENTITY_NAME = 'Lake, isolated'""")
 ```
 
+### `feature_envelope_to_polygon`
+Create a polygon feature class where each polygon represents the extent of
+the feature (or the parts) in the source feature class coordinate reference
+system or in the Output Coordinate System via Settings.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import feature_envelope_to_polygon
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_ml']
+
+target = FeatureClass(geopackage=gpkg, name='envelope_a')
+fc = feature_envelope_to_polygon(source=source, target=target, as_multi_part=True)
+```
+
 ### `multipart_to_singlepart`
 Generates a feature class with single-part geometries by splitting
 multipart input features.  A column named `ORIG_FID` is added to the output
