@@ -147,6 +147,27 @@ target = FeatureClass(geopackage=gpkg, name='envelope_a')
 fc = feature_envelope_to_polygon(source=source, target=target, as_multi_part=True)
 ```
 
+### `minimum_bounding_geometry`
+Create a feature class containing polygons which represent the specified
+minimum bounding geometry type around each input feature, all input 
+features, or for a group of input features based on group option and 
+optional group fields.
+
+```python
+from fudgeo import GeoPackage, FeatureClass
+from spyops.management import GroupOption, MinimumGeometryOption, minimum_bounding_geometry
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_ml']
+
+# generate a single convex hull around all the transmission features
+target = FeatureClass(geopackage=gpkg, name='bounding_a')
+fc = minimum_bounding_geometry(
+  source, target=target, add_geometric_attributes=True,
+  geometry_type=MinimumGeometryOption.CONVEX_HULL,
+  group_option=GroupOption.ALL)
+```
+
 ### `multipart_to_singlepart`
 Generates a feature class with single-part geometries by splitting
 multipart input features.  A column named `ORIG_FID` is added to the output
