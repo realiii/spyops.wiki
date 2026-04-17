@@ -266,20 +266,20 @@ The following unit names are supported:
 The `buffer_type` option will be honored or ignored depending on the feature class 
 coordinate reference system (CRS) and input `distance` type (Angular and/or Linear).
 
-| Buffer Type | CRS | Angular | Linear | Mode     | Notes                                                              |
-|-------------|-----|---------|--------|----------|--------------------------------------------------------------------|
-| Geodesic    | GCS | Y       | N      | Geodesic | Equivalent distance calculated in meters for each feature          |
-| Geodesic    | PCS | Y       | N      | Geodesic | Equivalent distance calculated in meters for each feature          |
-| Planar      | GCS | Y       | N      | Planar   | Decimal Degree distance applied as is to each feature              |
-| Planar      | PCS | Y       | N      | Geodesic | Equivalent distance calculated in meters for each feature          |
-| Geodesic    | GCS | N       | Y      | Geodesic | Distance converted to meters, applied in an equidistant projection |
-| Geodesic    | PCS | N       | Y      | Geodesic | Distance converted to meters, applied in an equidistant projection |
-| Planar      | GCS | N       | Y      | Geodesic | Distance converted to meters, applied in an equidistant projection |
-| Planar      | PCS | N       | Y      | Planar   | Distance converted to CRS units, applied in feature class CRS      |
-| Geodesic    | GCS | Y       | Y      | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
-| Geodesic    | PCS | Y       | Y      | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
-| Planar      | GCS | Y       | Y      | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
-| Planar      | PCS | Y       | Y      | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
+| CRS | Units   | Buffer Type | Mode     | Notes                                                              |
+|-----|---------|-------------|----------|--------------------------------------------------------------------|
+| GCS | Angular | Geodesic    | Geodesic | Equivalent distance calculated in meters for each feature          |
+| GCS | Angular | Planar      | Planar   | Decimal Degree distance applied as is to each feature              |
+| GCS | Linear  | Geodesic    | Geodesic | Distance converted to meters, applied in an equidistant projection |
+| GCS | Linear  | Planar      | Geodesic | Distance converted to meters, applied in an equidistant projection |
+| GCS | Mixed   | Geodesic    | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
+| GCS | Mixed   | Planar      | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
+| PCS | Angular | Geodesic    | Geodesic | Equivalent distance calculated in meters for each feature          |
+| PCS | Angular | Planar      | Geodesic | Equivalent distance calculated in meters for each feature          |
+| PCS | Linear  | Geodesic    | Geodesic | Distance converted to meters, applied in an equidistant projection |
+| PCS | Linear  | Planar      | Planar   | Distance converted to CRS units, applied in feature class CRS      |
+| PCS | Mixed   | Geodesic    | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
+| PCS | Mixed   | Planar      | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
 
 
 There are three possibilities for the `dissolve_option` parameter:
