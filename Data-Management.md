@@ -147,6 +147,21 @@ target = FeatureClass(geopackage=gpkg, name='envelope_a')
 fc = feature_envelope_to_polygon(source=source, target=target, as_multi_part=True)
 ```
 
+### `feature_to_point`
+Create a feature class containing points which represent the centroid of
+each input feature or a point located inside each input feature.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import feature_to_point
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_ml']
+
+target = FeatureClass(geopackage=gpkg, name='inside_p')
+fc = feature_to_point(source=source, target=target, inside=True)
+```
+
 ### `minimum_bounding_geometry`
 Create a feature class containing polygons which represent the specified
 minimum bounding geometry type around each input feature, all input 
