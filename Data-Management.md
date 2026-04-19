@@ -162,6 +162,22 @@ target = FeatureClass(geopackage=gpkg, name='inside_p')
 fc = feature_to_point(source=source, target=target, inside=True)
 ```
 
+### `feature_vertices_to_points`
+Create a feature class from the vertices of a feature class based on the
+specified point type.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import feature_vertices_to_points, PointTypeOption
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_ml']
+
+target = FeatureClass(geopackage=gpkg, name='both_ends_p')
+fc = feature_vertices_to_points(source=source, target=target, 
+                                point_type=PointTypeOption.BOTH_ENDS)
+```
+
 ### `minimum_bounding_geometry`
 Create a feature class containing polygons which represent the specified
 minimum bounding geometry type around each input feature, all input 
