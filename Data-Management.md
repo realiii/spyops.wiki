@@ -251,6 +251,21 @@ source = gpkg['structures_zm_ma']
 repair_geometry(source, drop_empty=False)
 ```
 
+### `split_line_at_vertices`
+Create a feature class by splitting line or polygon features into line
+segments at each vertice.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import split_line_at_vertices
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_ml']
+
+target = FeatureClass(geopackage=gpkg, name='segments_l')
+fc = split_line_at_vertices(source=source, target=target)
+```
+
 ### `xy_table_to_point`
 Converts a table with XY coordinates into a point feature class.  Optionally
 allows for Z and / or M values to be added to each point.  The input fields
