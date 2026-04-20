@@ -608,6 +608,24 @@ remove_spatial_index(source)
 ```
 
 ## Projections and Transformations
+### `define_projection`
+Change the coordinate reference system for a feature class without changing
+any coordinate values.  The output spatial reference system will be the
+specified coordinate reference system.  The srs_id for each geometry is
+updated during this process.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from pyproj import CRS
+from spyops.management import define_projection
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+target = FeatureClass(geopackage=gpkg, name='hydro_6654_a')
+fc = define_projection(source, target=target, coordinate_system=CRS(6654))
+```
+
 ### `project`
 Transform the features of a feature class into another coordinate system.
 Supports geographic and projected coordinate systems, also supports
@@ -630,7 +648,6 @@ target = FeatureClass(geopackage=gpkg, name='hydro_6654_a')
 transform = get_transform_best_guess(crs_from_srs(source.spatial_reference_system), output_crs)
 fc = project(source, target=target, coordinate_system=output_crs, transform=transform)
 ```
-
 
 ## Table
 ### `copy_rows`
