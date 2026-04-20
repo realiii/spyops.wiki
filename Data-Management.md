@@ -218,6 +218,21 @@ assert source.is_multi_part is True
 assert fc.is_multi_part is False
 ```
 
+
+### `polygon_to_line`
+Create a line feature class from the rings of polygon features.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import polygon_to_line
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+target = FeatureClass(geopackage=gpkg, name='rings_l')
+fc = polygon_to_line(source=source, target=target)
+```
+
 ### `repair_geometry`
 Repairs geometries in a feature class.  The repairs perform very based
 on the geometry type.  The repairs performed:
