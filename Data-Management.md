@@ -607,6 +607,31 @@ source = gpkg['hydro_a']
 remove_spatial_index(source)
 ```
 
+## Projections and Transformations
+### `project`
+Transform the features of a feature class into another coordinate system.
+Supports geographic and projected coordinate systems, also supports
+vertical coordinate systems.  The z values of z-aware features will be
+updated if the transform provided includes vertical transformation and the
+source coordinate system includes vertical component.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from pyproj import CRS
+from spyops.crs.transform import get_transform_best_guess
+from spyops.crs.util import crs_from_srs
+from spyops.management import project
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+output_crs = CRS(6654)
+target = FeatureClass(geopackage=gpkg, name='hydro_6654_a')
+transform = get_transform_best_guess(crs_from_srs(source.spatial_reference_system), output_crs)
+fc = project(source, target=target, coordinate_system=output_crs, transform=transform)
+```
+
+
 ## Table
 ### `copy_rows`
 Copy rows from a table using a where clause (optional) and 
@@ -618,8 +643,8 @@ from spyops.management import copy_rows
 
 gpkg = GeoPackage('/some/path/world_tables.gpkg')
 source = gpkg['cities']
-target = Table(geopackage=gpkg, name='cities_peru')
 
+target = Table(geopackage=gpkg, name='cities_peru')
 tbl = copy_rows(source, target=target, where_clause="""FIPS_CNTRY = 'PE'""")
 ```
 
