@@ -273,7 +273,7 @@ for XY (and Z / M) must be numeric, fields from the input table will be
 added to the output feature class.
 
 The output feature class will be in the specified coordinate reference
-system or will be transformed to from the specified coordinate reference
+system or will be transformed to the specified coordinate reference
 into the analysis settings output coordinate reference system.
 
 ```python
