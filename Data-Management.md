@@ -716,3 +716,15 @@ count = get_count(source)
 print(count)
 # 12950
 ```
+
+## Workspace
+### `create_sqlite_database`
+Create a GeoPackage using the specified fully qualified path.  Aliased as `create_geopackage`.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import create_sqlite_database
+
+
+gpkg = create_sqlite_database('/some/path/new_workspace.gpkg')
+```
