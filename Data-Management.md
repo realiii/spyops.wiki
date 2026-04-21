@@ -718,6 +718,16 @@ print(count)
 ```
 
 ## Workspace
+### `create_folder`
+Creates a folder in the specified path.  If the folder already exists, it
+will be overwritten if the overwrite flag is set to True.
+
+```python
+from spyops.management import create_folder
+
+path = create_folder('/some/path/', 'new_folder')
+```
+
 ### `create_sqlite_database`
 Create a GeoPackage using the specified fully qualified path.  Aliased as `create_geopackage`.
 
