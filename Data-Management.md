@@ -722,7 +722,6 @@ print(count)
 Create a GeoPackage using the specified fully qualified path.  Aliased as `create_geopackage`.
 
 ```python
-from fudgeo import GeoPackage
 from spyops.management import create_sqlite_database
 
 gpkg = create_sqlite_database('/some/path/new_workspace.gpkg')
