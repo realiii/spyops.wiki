@@ -303,6 +303,21 @@ The `end_option` values available are:
 - `SQUARE` - squared ends
 
 
+### `create_thiessen_polygons`
+Create a feature class containing Thiessen polygons (aka Voronoi diagram)
+based on a point feature class input.
+
+```python
+from fudgeo import FeatureClass,
+from spyops.analysis import create_thiessen_polygons
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['structures_p']
+
+target = FeatureClass(geopackage=gpkg, name='thiessen_structures_a')
+fc = create_thiessen_polygons(source, target=target, include_attributes=True)
+```
+
 ### `multiple_buffer`
 Generate polygons around the input features using the input distances.  The
 polygons can be created as overlapping or non-overlapping. For polygon feature 
