@@ -59,8 +59,8 @@ values and M values.  The results are written to a table.
 It is ok to specify a check option that does not apply to the geometry,
 it will be ignored.  The following checks are available:
 
-- **EXTENT**: checks if the feature class extent is set and if it is, then this
-  is compared to the geometry extent
+- **EXTENT**: checks if the feature class extent is set and if it is, then this 
+is compared to the geometry extent
 - **EMPTY**: checks if the geometry is empty
 - **EMPTY_PART**: checks if any part of the geometry is empty, this is applied
   to multipart geometries only
