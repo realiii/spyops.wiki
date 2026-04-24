@@ -234,7 +234,7 @@ fc = polygon_to_line(source=source, target=target)
 ```
 
 ### `repair_geometry`
-Repairs geometries in a feature class.  The repairs perform vary based
+Repairs geometries in a feature class.  The repairs performed vary based
 on the geometry type.  The repairs performed:
 
 - **EMPTY**: drops empty features (if drop_empty=True), sets to empty otherwise
