@@ -404,6 +404,68 @@ fields = [Field(name='STATUS', data_type=FieldType.text, alias='Quality Assuranc
           Field(name='YEAR', data_type=FieldType.integer, alias='Aerial Photo Year')]
 add_field(source, fields=fields, elements=[admin])
 ```
+
+### `add_gps_metadata_fields`
+Add GNSS GPS Metadata fields to a Feautre Class, if a field name already
+exists in the Feature Class, it is not overwritten.  If not already
+enabled, the Schema Extension is enabled in the GeoPackage.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import add_gps_metadata_fields
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+add_gps_metadata_fields(source)
+```
+
+The following fields are added to all feature classes regardless of geometry type:
+
+| Name                      | Alias                           | Type     |
+|---------------------------|---------------------------------|----------|
+| `GNSS_POSITIONSOURCETYPE` | Position Source Type            | TEXT     |
+| `GNSS_RECEIVER`           | Receiver Name                   | TEXT     |
+| `GNSS_LATITUDE`           | Latitude                        | REAL     |
+| `GNSS_LONGITUDE`          | Longitude                       | REAL     |
+| `GNSS_ALTITUDE`           | Altitude                        | REAL     |
+| `GNSS_H_RMS`              | Horizontal Accuracy (m)         | REAL     |
+| `GNSS_V_RMS`              | Vertical Accuracy (m)           | REAL     |
+| `GNSS_FIXDATETIME`        | Fix Time                        | DATETIME |
+| `GNSS_FIXTYPE`            | Fix Type                        | TEXT     |
+| `GNSS_CORRECTIONAGE`      | Correction Age                  | REAL     |
+| `GNSS_STATIONID`          | Station ID                      | INTEGER  |
+| `GNSS_NUMSATS`            | Number of Satellites            | INTEGER  |
+| `GNSS_PDOP`               | PDOP                            | REAL     |
+| `GNSS_HDOP`               | HDOP                            | REAL     |
+| `GNSS_VDOP`               | VDOP                            | REAL     |
+| `GNSS_DIRECTION`          | Direction of travel (°)         | REAL     |
+| `GNSS_SPEED`              | Speed (km/h)                    | REAL     |
+| `SNSR_AZIMUTH`            | Compass reading (°)             | REAL     |
+| `GNSS_AVG_H_RMS`          | Average Horizontal Accuracy (m) | REAL     |
+| `GNSS_AVG_V_RMS`          | Average Vertical Accuracy (m)   | REAL     |
+| `GNSS_AVG_POSITIONS`      | Averaged Positions              | INTEGER  |
+| `GNSS_H_STDDEV`           | Standard Deviation (m)          | REAL     |
+
+The following fields are added to `[Multi]LineString` and `[Multi]Polygon` feature classes:
+
+| Name                    | Alias                           | Type     |
+|-------------------------|---------------------------------|----------|
+| `GNSS_AVG_H_RMS`        | Average Horizontal Accuracy (m) | REAL     |
+| `GNSS_AVG_V_RMS`        | Average Vertical Accuracy (m)   | REAL     |
+| `GNSS_WORST_H_RMS`      | Worst Horizontal Accuracy (m)   | REAL     |
+| `GNSS_WORST_V_RMS`      | Worst Vertical Accuracy (m)     | REAL     |
+| `GNSS_WORST_FIXTYPE`    | Worst Fix Type                  | TEXT     |
+| `GNSS_MANUAL_LOCATIONS` | Number of Manual Locations      | INTEGER  |
+
+Relevant enumeration constraints are enabled for the following fields:
+
+- `GNSS_NUM_SATS_FIELD`
+- `GNSS_POLY_LINE_FIELDS`
+- `GNSS_POSITION_SOURCE_TYPE_FIELD`
+- `GNSS_WORST_FIX_TYPE_FIELD`
+
+
 ### `alter_field`
 Change the name of a field, add / update the alias name for a field, or add / update
 a field comment (longer description).
