@@ -1,5 +1,0 @@
-* [[Home]]
-* [[Analysis]]
-* [[Data Management]]
-* [[Settings]]
-* [[Release Notes]]
