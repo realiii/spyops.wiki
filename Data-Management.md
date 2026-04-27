@@ -483,6 +483,21 @@ alter_field(source, field=new_name, field_property=FieldProperty.ALIAS,
             value='Data Source Name')
 ```
 
+### `calculate_end_time`
+Calculates an End Value for each row / feature in a Table / Feature Class.
+The End Values derived from the next value in the Start Field row / feature 
+as defined by the underlying table order or based on supplied sort fields.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import calculate_end_time
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['roads_l']
+
+calculate_end_time(source, start_field='START_DATE', end_field='END_DATE')
+```
+
 ### `calculate_field`
 Updates an existing field for rows in a table / feature class using a SQL
 expression. The expression must be valid SQL for SQLite. Other columns can be 
