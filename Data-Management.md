@@ -564,6 +564,22 @@ with Swap(Setting.CURRENT_WORKSPACE, gpkg):
     delete(['hydro_a', 'hydro_zm_a'])
 ```
 
+### `delete_identical`
+Delete Identical rows / features in a Table / Feature Class based on
+selected field names. Use XY, Z, and M tolerances to find geometries that
+are not quite but almost identical.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import delete_identical
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+delete_identical(source, fields=['CODE', 'ENTITY'], include_geometry=True, 
+                 xy_tolerance=0.000001)
+```
+
 ### `find_identical`
 Find Identical rows / features in a Table / Feature Class based on selected
 field names. Use XY, Z, and M tolerances to find geometries that are not
@@ -582,12 +598,11 @@ from fudgeo import GeoPackage, Table
 from spyops.management import find_identical
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
-source = gpkg['hydro_a']
+source = gpkg['hydro_zm_a']
 
 target = Table(geopackage=gpkg, name='repeats')
 tbl = find_identical(source, target=target, fields=['CODE', 'ENTITY'], 
                      include_geometry=True, z_tolerance=1)
-
 ```
 
 ### `rename`
