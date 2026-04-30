@@ -564,6 +564,32 @@ with Swap(Setting.CURRENT_WORKSPACE, gpkg):
     delete(['hydro_a', 'hydro_zm_a'])
 ```
 
+### `find_identical`
+Find Identical rows / features in a Table / Feature Class based on selected
+field names. Use XY, Z, and M tolerances to find geometries that are not
+quite but almost identical.
+
+The target table contains ORIG_FID and REPEAT_FID columns where the ORIG_FID
+is the original identifier and the REPEAT_FID is the identifier of one or
+more identical rows / features. Only the first repeated identifier is
+included in the ORIG_FID column along with its partner repeats.
+
+The target table does not include identifiers for rows / features that do
+not have repeats.
+
+```python
+from fudgeo import GeoPackage, Table
+from spyops.management import find_identical
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+target = Table(geopackage=gpkg, name='repeats')
+tbl = find_identical(source, target=target, fields=['CODE', 'ENTITY'], 
+                     include_geometry=True, z_tolerance=1)
+
+```
+
 ### `rename`
 Renames a table or feature class in a GeoPackage.
 
