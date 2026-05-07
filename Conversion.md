@@ -1,4 +1,25 @@
 ## GeoPackage
+### `export_features`
+Export features from a feature class to a new feature class optionally
+using a where clause and sorting the features.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from pyproj import CRS
+from spyops.conversion import Ascending, Descending, export_features
+from spyops.environment import Extent, Setting
+from spyops.environment.context import Swap
+
+gpkg = GeoPackage('/some/path/world_features.gpkg')
+source = gpkg['admin_a']
+target = FeatureClass(gpkg, name='reordered_admin_a')
+
+with (Swap(Setting.EXTENT, Extent.from_bounds(-180, -50, 0, 0, crs=CRS(4326))), 
+      Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(3395))):
+    fc = export_features(source, target=target, where="""ISO_CC = 'BR'""", 
+                         sort_fields=[Ascending('NAME'), Descending('ADMINTYPE')])
+```
+
 ### `export_table`
 Export rows from a table to a new table optionally using a where clause
 and sorting the rows.
@@ -11,9 +32,10 @@ gpkg = GeoPackage('/some/path/world_tables.gpkg')
 source = gpkg['admin']
 target = Table(gpkg, name='reordered_admin')
 
-result = export_table(source, target=target, where="""ISO_CC = 'AR'""", 
-                      sort_fields=[Ascending('NAME'), Descending('ADMINTYPE')])
+tbl = export_table(source, target=target, where="""ISO_CC = 'AR'""", 
+                   sort_fields=[Ascending('NAME'), Descending('ADMINTYPE')])
 ```
+
 ### `feature_class_to_geopackage`
 Copy one or more feature classes into a GeoPackage.
 
