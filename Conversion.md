@@ -1,4 +1,19 @@
 ## GeoPackage
+### `export_table`
+Export rows from a table to a new table optionally using a where clause
+and sorting the rows.
+
+```python
+from fudgeo import GeoPackage, Table
+from spyops.conversion import Ascending, Descending, export_table
+
+gpkg = GeoPackage('/some/path/world_tables.gpkg')
+source = gpkg['admin']
+target = Table(gpkg, name='reordered_admin')
+
+result = export_table(source, target=target, where="""ISO_CC = 'AR'""", 
+                      sort_fields=[Ascending('NAME'), Descending('ADMINTYPE')])
+```
 ### `feature_class_to_geopackage`
 Copy one or more feature classes into a GeoPackage.
 
