@@ -350,3 +350,21 @@ rings = multiple_buffer(
     source, target=target, distance_unit=DistanceUnit.MILES, distances=[20, 35, 50],  
     buffer_type=BufferTypeOption.GEODESIC, overlapping=False)
 ```
+
+## Statistics
+### `statistics`
+Calculate summary statistics for selected fields in a table or feature class.  
+Optionally, perform summary statistics on groups of records using one or more fields.
+
+```python
+from fudgeo import Field, GeoPackage, Table
+from spyops.analysis import Average, Mode, statistics
+
+gpkg = GeoPackage('../world_features.gpkg')
+
+source = gpkg['admin_a']
+target = Table(geopackage=gpkg, name='stats')
+
+tbl = statistics(source, target=target, group_fields=['ISO_CC'], 
+                 stats_fields=[Average('LAND_RANK'), Mode('DISPUTED)')])
+```
