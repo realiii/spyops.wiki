@@ -352,6 +352,22 @@ rings = multiple_buffer(
 ```
 
 ## Statistics
+### `frequency`
+Calculate the frequency of unique field values from a table or feature class.  
+Optionally, add summary statistics.
+
+```python
+from fudgeo import Field, GeoPackage, Table
+from spyops.analysis import Sum, frequency
+
+gpkg = GeoPackage('../world_features.gpkg')
+
+source = gpkg['admin_a']
+target = Table(geopackage=gpkg, name='stats')
+
+tbl = frequency(source, target=target, group_fields=['COUNTRY', 'ADMINTYPE'], 
+                stats_fields=Sum('Shape_Area'))
+```
 ### `statistics`
 Calculate summary statistics for selected fields in a table or feature class.  
 Optionally, perform summary statistics on groups of records using one or more fields.
@@ -365,6 +381,6 @@ gpkg = GeoPackage('../world_features.gpkg')
 source = gpkg['admin_a']
 target = Table(geopackage=gpkg, name='stats')
 
-tbl = statistics(source, target=target, group_fields=['ISO_CC'], 
+tbl = statistics(source, target=target, group_fields=['ISO_CC', 'ISO_SUB'], 
                  stats_fields=[Average('LAND_RANK'), Mode('DISPUTED)')])
 ```
