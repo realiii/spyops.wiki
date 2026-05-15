@@ -531,6 +531,24 @@ source = gpkg['hydro_a']
 delete_field(source, fields=['STATUS', 'YEAR'])
 ```
 
+### `field_statistics_to_table`
+Create a table of summary statistics for the selected fields from a table
+or feature class. Fields subsetted by the chosen output type.  Optionally, provide
+a where clause to operate on a portion of the data.
+
+```python
+from fudgeo import GeoPackagem Table
+from spyops.management import StatisticOutputOption, field_statistics_to_table
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+target = Table(geopackage=gpkg, name='numeric_stats')
+tbl = field_statistics_to_table(
+  source, target=target, fields=source.fields[1:], group_fields=['FILE_NAME', 'CODE'], 
+  where_clause="""FEATURE_ID > 100""", output_type_option=StatisticOutputOption.NUMERIC) 
+```
+
 ## General
 ### `copy`
 Creates a copy of a table or feature class in the same or different GeoPackage.
