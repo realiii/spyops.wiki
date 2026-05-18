@@ -146,6 +146,21 @@ target = FeatureClass(geopackage=gpkg, name='envelope_a')
 fc = feature_envelope_to_polygon(source=source, target=target, as_multi_part=True)
 ```
 
+### `feature_to_line`
+Creates a feature class containing lines generated from the intersections
+of input line features and / or the boundary of polygon features
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import feature_to_line
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['index_a'], gpkg['structures_a']
+
+target = FeatureClass(geopackage=gpkg, name='combo_l')
+fc = feature_to_line(source=source, target=target, xy_tolerance=10**-6)
+```
+
 ### `feature_to_point`
 Create a feature class containing points which represent the centroid of
 each input feature or a point located inside each input feature.
@@ -160,6 +175,7 @@ source = gpkg['transmission_ml']
 target = FeatureClass(geopackage=gpkg, name='inside_p')
 fc = feature_to_point(source=source, target=target, inside=True)
 ```
+
 ### `feature_to_polygon`
 Creates a feature class containing polygons generated from enclosed areas
 defined by the features of input line and / or polygon features. Optionally, 
