@@ -160,6 +160,21 @@ source = gpkg['transmission_ml']
 target = FeatureClass(geopackage=gpkg, name='inside_p')
 fc = feature_to_point(source=source, target=target, inside=True)
 ```
+### `feature_to_polygon`
+Creates a feature class containing polygons generated from enclosed areas
+defined by the features of input line and / or polygon features. Optionally, 
+adds attributes to the generated polygons based on the label point feature class.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import feature_to_polygon
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['index_a'], gpkg['structures_a']
+
+target = FeatureClass(geopackage=gpkg, name='combo_a')
+fc = feature_to_polygon(source=source, target=target, xy_tolerance=10**-6)
+```
 
 ### `feature_vertices_to_points`
 Create a feature class from the vertices of a feature class based on the
