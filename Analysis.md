@@ -308,7 +308,7 @@ Create a feature class containing Thiessen polygons (aka Voronoi diagram)
 based on a point feature class input.
 
 ```python
-from fudgeo import FeatureClass,
+from fudgeo import FeatureClass
 from spyops.analysis import create_thiessen_polygons
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
