@@ -837,7 +837,7 @@ table = create_table(
 Deletes rows from a table based on an optional where clause. If no where 
 clause is provided, all rows will be deleted from the table while 
 preserving the schema and structure. This function modifies the input 
-table in place and returns the modified table object.  Aliased as `truncate_table`.
+table in place and returns the modified table object.
 
 ```python
 from fudgeo import GeoPackage
@@ -862,6 +862,21 @@ source = gpkg['hydro_a']
 count = get_count(source)
 print(count)
 # 12950
+```
+
+### `truncate_table`
+Deletes all rows from a table while preserving the schema and structure. 
+This function modifies the input table in place and returns the modified 
+table object.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import truncate_table
+
+gpkg = GeoPackage('/some/path/world_tables.gpkg')
+source = gpkg['admin']
+
+truncate_table(source)
 ```
 
 ## Workspace
