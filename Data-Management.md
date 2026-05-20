@@ -716,6 +716,19 @@ print(count)
 # 12950
 ```
 
+### `truncate_table`
+Truncate a Table or Feature Class.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import truncate_table
+
+gpkg = GeoPackage('/some/path/world_tables.gpkg')
+source = gpkg['admin']
+
+truncate_table(source)
+```
+
 ## Workspace
 ### `create_folder`
 Creates a folder in the specified path.  If the folder already exists, it
