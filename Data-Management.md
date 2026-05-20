@@ -689,7 +689,7 @@ table = create_table(
 Deletes rows from a table based on an optional where clause. If no where 
 clause is provided, all rows will be deleted from the table while 
 preserving the schema and structure. This function modifies the input 
-table in place and returns the modified table object.  Aliased as `truncate_table`.
+table in place and returns the modified table object.
 
 ```python
 from fudgeo import GeoPackage
