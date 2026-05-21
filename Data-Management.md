@@ -248,6 +248,27 @@ assert source.is_multi_part is True
 assert fc.is_multi_part is False
 ```
 
+### `points_to_line`
+Create a line feature class from the points in a feature class based on 
+specified grouping (one or more fields).  Optionally, sort the points by 
+one or more fields.  Add attributes to the line features using the 
+specified attribute source option.  Lines can be generated as segments (two point) 
+or continuous and be closed or open.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import Ascending, AttributeSource, points_to_line
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['river_p']
+
+target = FeatureClass(geopackage=gpkg, name='river_l')
+fc = points_to_line(source, target=target, group_fields=('NAME', 'SYSTEM'),
+                    sort_fields=Ascending('vertex_index'), 
+                    close_line=False, construct_continuous=True,
+                    attribute_source=AttributeSource.BOTH)
+```
 
 ### `polygon_to_line`
 Create a line feature class from the rings of polygon features.
