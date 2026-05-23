@@ -687,6 +687,22 @@ source = gpkg['hydro_a']
 fc = rename(source, name='hydrology_a')
 ```
 
+### `sort`
+Sort features or records in ascending or descending order, based on one or
+more fields. Optionally sort feature classes by geometry.
+
+```python
+from fudgeo import FeatureClass
+from spyops.management import Ascending, SpatialSortOption, sort
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+target = FeatureClass(geopackage=gpkg, name='hydro_sorted_a')
+fc = sort(source, target=target, sort_fields=Ascending('CODE'), 
+          spatial_sort_option=SpatialSortOption.UPPER_RIGHT_ASCENDING)
+```
+
 ## Generalization
 ### `dissolve`
 Aggregate features based on one or more group fields and optionally
