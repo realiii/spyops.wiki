@@ -22,6 +22,26 @@ add_xy_coordinates(gpkg['transmission_l'], weight_option=WeightOption.TWO_D)
 add_xy_coordinates(gpkg['transmission_z_l'], weight_option=WeightOption.THREE_D)
 ```
 
+### `adjust_3d_z`
+Adjust the Z values in 3D features using the specified adjuster function.
+Use the optional where clause to filter features to be adjusted.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import adjust_3d_z
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_zm_a']
+
+def change(zs):
+    """
+    Increase Z values by 12.345 and negate
+    """
+    return -(zs + 12.345)
+
+adjust_3d_z(source, adjuster=change, where_clause="""FID <= 10""")
+```
+
 ### `calculate_geometry_attributes`
 Calculates geometry attributes for a feature class.  Options vary based on
 the geometry type and dimensionality of the geometry, that is, does the
