@@ -621,6 +621,25 @@ tbl = field_statistics_to_table(
   where_clause="""FEATURE_ID > 100""", output_type_option=StatisticOutputOption.NUMERIC) 
 ```
 
+### `standardize_field`
+Standardizes the values in a field by using one of the standardization methods.  
+Resulting values are written to an output field in the same feature class or table.  
+Optionally, provide a where clause to operate on a subset of the data.
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from spyops.management import StandardizationMethod, standardize_field
+
+output_field = Field(name='distance_standard', data_type=FieldType.real), 
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['river_p']
+source.add_fields([output_field])
+
+standardize_field(source, field='distance', output_field=output_field, 
+                  method=StandardizationMethod.ROBUST)
+```
+
 ## General
 ### `copy`
 Creates a copy of a table or feature class in the same or different GeoPackage.
