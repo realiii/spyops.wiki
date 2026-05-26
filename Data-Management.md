@@ -632,7 +632,7 @@ from fudgeo.enumeration import FieldType
 from spyops.management import StandardizationMethod, standardize_field
 
 output_field = Field(name='distance_standard', data_type=FieldType.real), 
-gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+gpkg = GeoPackage('/some/path/inputs.gpkg')
 source = gpkg['river_p']
 source.add_fields([output_field])
 
