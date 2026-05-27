@@ -640,6 +640,24 @@ standardize_field(source, field='distance', output_field=output_field,
                   method=StandardizationMethod.ROBUST)
 ```
 
+### `transform_field`
+Transforms values in a field by applying a mathematical function.
+Optionally, provide a where clause to operate on a subset of the data.
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from spyops.management import TransformationMethod, transform_field
+
+output_field = Field(name='distance_transform', data_type=FieldType.real), 
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['river_p']
+source.add_fields([output_field])
+
+transform_field(source, field='distance', output_field=output_field,
+                method=TransformationMethod.INVERSE, shift=123.456)
+```
+
 ## General
 ### `copy`
 Creates a copy of a table or feature class in the same or different GeoPackage.
