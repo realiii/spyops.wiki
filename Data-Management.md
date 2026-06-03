@@ -621,6 +621,46 @@ tbl = field_statistics_to_table(
   where_clause="""FEATURE_ID > 100""", output_type_option=StatisticOutputOption.NUMERIC) 
 ```
 
+### `reclassify_field`
+Reclassify values in a field by applying a reclassification methodology.
+Generates a range label for the reclassified values.  Optionally,
+provide a where clause to operate on a subset of the data.
+
+Supported reclassification methods:
+- Defined Interval (`DefinedIntervalReclass`)
+- Equal Interval (`EqualIntervalReclass`)
+- Natural Breaks (`NaturalBreaksReclass`)
+- Manual (`ManualReclass`)
+- Quantile (`QuantileReclass`)
+- Standard Deviation (`StandardDeviationReclass`)
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from spyops.management import (
+  DefinedIntervalReclass, ManualReclass, StandardDeviationRelcass, 
+  StandardDeviationOptions, reclassify_field)
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['river_p']
+
+code = Field(name='code', data_type=FieldType.integer)
+label = Field(name='label', data_type=FieldType.text)
+source.add_fields([code, label])
+
+defined = DefinedIntervalReclass(12.345, reverse=True)
+reclassify_field(source, field='distance', output_field=code,
+                 label_field=label, relcass=defined)
+
+manual = ManualReclass([(10, 1), (30, 2), (100, 5)])
+reclassify_field(source, field='distance', output_field=code,
+                 label_field=label, relcass=manual)
+
+std_dev = StandardDeviationRelcass(StandardDeviationOptions.THIRD)
+reclassify_field(source, field='distance', output_field=code,
+                 label_field=label, relcass=std_dev)
+```
+
 ### `standardize_field`
 Standardizes the values in a field by using one of the standardization methods.  
 Resulting values are written to an output field in the same feature class or table.  
@@ -631,9 +671,10 @@ from fudgeo import Field, GeoPackage
 from fudgeo.enumeration import FieldType
 from spyops.management import StandardizationMethod, standardize_field
 
-output_field = Field(name='distance_standard', data_type=FieldType.real), 
 gpkg = GeoPackage('/some/path/inputs.gpkg')
 source = gpkg['river_p']
+
+output_field = Field(name='distance_standard', data_type=FieldType.real)
 source.add_fields([output_field])
 
 standardize_field(source, field='distance', output_field=output_field, 
@@ -649,9 +690,10 @@ from fudgeo import Field, GeoPackage
 from fudgeo.enumeration import FieldType
 from spyops.management import TransformationMethod, transform_field
 
-output_field = Field(name='distance_transform', data_type=FieldType.real), 
 gpkg = GeoPackage('/some/path/inputs.gpkg')
 source = gpkg['river_p']
+
+output_field = Field(name='distance_transform', data_type=FieldType.real)
 source.add_fields([output_field])
 
 transform_field(source, field='distance', output_field=output_field,
