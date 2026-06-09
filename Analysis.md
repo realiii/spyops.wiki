@@ -29,7 +29,7 @@ gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['structures_a']
 target = FeatureClass(geopackage=gpkg, name='selected_structures_a')
 
-fc = select(source, target=target, where_clause="""ENTITY = 'Golf course' AND VALIDATE = 1987""")
+fc = select(source, target=target, where_clause="""ENTITY = 'Golf course' AND VALDATE = 1987""")
 ```
 
 ### `split`
