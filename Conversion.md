@@ -70,3 +70,26 @@ source = gpkg['hydro_a'], gpkg['hydro_zm_a']
 with Swap(Setting.OVERWRITE, True):
     results = table_to_geopackage(source, geopackage=mem)
 ```
+
+## GPS
+### `features_to_gpx`
+Convert features to the GPX format. Supported geometry types are point,
+multipoint, linestring, and multilinestring.  Output coordinates will be
+in WGS84.  Features can be filtered by extent and / or using a where clause.
+
+
+```python
+from pathlib import Path
+from fudgeo import GeoPackage, MemoryGeoPackage
+from spyops.conversion import features_to_gpx
+from spyops.environment import Setting
+from spyops.environment.context import Swap
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['gps_p']
+
+with Swap(Setting.OVERWRITE, True):
+    output_path = features_to_gpx(
+        source, target=Path.home().joinpath('gps_p.gpx'), 
+        name_field='name', description_field='system', date_field='dt')
+```
