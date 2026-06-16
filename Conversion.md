@@ -93,3 +93,24 @@ with Swap(Setting.OVERWRITE, True):
         source, target=Path.home().joinpath('gps_p.gpx'), 
         name_field='name', description_field='system', date_field='dt')
 ```
+
+### `gpx_to_features`
+Convert a GPX file to point features or line features.  The point option
+converts waypoints and trackpoints, the line option (as_points=False)
+converts tracks.
+
+```python
+from pathlib import Path
+from fudgeo import FeatureClass, GeoPackage
+from pyproj import CRS
+from spyops.conversion import gpx_to_features
+from spyops.environment import Setting
+from spyops.environment.context import Swap
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+target = FeatureClass(gpkg, name='gps_p')
+
+with Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(3857)):
+    output_path = gpx_to_features(
+        Path.home().joinpath('gps_p.gpx'), target=target)
+```
