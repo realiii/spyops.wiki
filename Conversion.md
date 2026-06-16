@@ -80,7 +80,7 @@ in WGS84.  Features can be filtered by extent and / or using a where clause.
 
 ```python
 from pathlib import Path
-from fudgeo import GeoPackage, MemoryGeoPackage
+from fudgeo import GeoPackage
 from spyops.conversion import features_to_gpx
 from spyops.environment import Setting
 from spyops.environment.context import Swap
