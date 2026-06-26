@@ -114,3 +114,34 @@ with Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(3857)):
     output_path = gpx_to_features(
         Path.home().joinpath('gps_p.gpx'), target=target)
 ```
+
+
+## JSON
+### `features_to_geojson`
+Convert a feature class to GeoJSON. The geometry and attributes of the
+feature class are included in the output.
+
+The following options are supported:
+
+- Convert coordinates to WGS84 (default and recommended for GeoJSON)
+- Use formatted JSON output (default is compact)
+- Include Z values in the target if present in the source (default is to exclude Z)
+- Include M values in the target if present in the source (default is to exclude M)
+- Use aliases instead of field names for attributes in the target (default is use field names)
+- Subset the features to be included in the target using a where clause
+
+
+```python
+from pathlib import Path
+from fudgeo import GeoPackage
+from spyops.conversion import features_to_geojson
+from spyops.environment import Setting
+from spyops.environment.context import Swap
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['gps_lcc_p']
+
+with Swap(Setting.OVERWRITE, True):
+    output_path = features_to_geojson(
+        source, target=Path.home().joinpath('gps_p.geojson'))
+```
