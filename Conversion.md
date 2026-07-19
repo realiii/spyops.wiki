@@ -111,8 +111,7 @@ gpkg = GeoPackage('/some/path/inputs.gpkg')
 target = FeatureClass(gpkg, name='gps_p')
 
 with Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(3857)):
-    output_path = gpx_to_features(
-        Path.home().joinpath('gps_p.gpx'), target=target)
+    gpx_to_features(Path.home().joinpath('gps_p.gpx'), target=target)
 ```
 
 
@@ -144,4 +143,20 @@ source = gpkg['gps_lcc_p']
 with Swap(Setting.OVERWRITE, True):
     output_path = features_to_geojson(
         source, target=Path.home().joinpath('gps_p.geojson'))
+```
+
+### `geojson_to_features`
+Convert a GeoJSON file to a feature class.  Use the geometry_type option
+to specify the geometry type of the target feature class.  The default
+is to automatically determine the geometry type from the GeoJSON file.
+
+```python
+from pathlib import Path
+from fudgeo import FeatureClass, GeoPackage
+from spyops.conversion import geojson_to_features
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+target = FeatureClass(gpkg, name='airport_p')
+
+geojson_to_features(Path.home().joinpath('point.geojson'), target=target)
 ```
