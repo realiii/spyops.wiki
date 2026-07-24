@@ -13,3 +13,18 @@ target = FeatureClass(gpkg, name='simplified_contours_l')
 
 fc = simplify_line(source, target=target, tolerance=Meters(100))
 ```
+
+### `simplify_polygon`
+Removes vertices from polygon features while retaining overall polygon shape
+based on the specified tolerance.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.cartography import Meters, simplify_polygon
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_z_a']
+target = FeatureClass(gpkg, name='simplified_water_a')
+
+fc = simplify_polygon(source, target=target, tolerance=Meters(50))
+```
