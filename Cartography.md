@@ -28,3 +28,20 @@ target = FeatureClass(gpkg, name='simplified_water_a')
 
 fc = simplify_polygon(source, target=target, tolerance=Meters(50))
 ```
+
+### `smooth_line`
+Smooth line features to give a more aesthetically pleasing shape while
+retaining overall line shape.  Algorithm options include Polynomial
+Approximation with Exponential Kernel (PAEK) and Cubic Bezier
+Curves (BEZIER).  The tolerance specified applies to PAEK only.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.cartography import Feet, smooth_line
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['topography_z_l']
+target = FeatureClass(gpkg, name='smoothed_contours_l')
+
+fc = smooth_line(source, target=target, tolerance=Feet(300))
+```
