@@ -45,3 +45,20 @@ target = FeatureClass(gpkg, name='smoothed_contours_l')
 
 fc = smooth_line(source, target=target, tolerance=Feet(300))
 ```
+
+### `smooth_polygon`
+Smooth polygon features to give a more aesthetically pleasing shape while
+retaining overall polygon shape.  Algorithm options include Polynomial
+Approximation with Exponential Kernel (PAEK) and Cubic Bezier
+Curves (BEZIER).  The tolerance specified applies to PAEK only.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.cartography import smooth_polygon
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_zm_a']
+target = FeatureClass(gpkg, name='smoothed_water_a')
+
+fc = smooth_polygon(source, target=target, tolerance=10**-6)
+```
