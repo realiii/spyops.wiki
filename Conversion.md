@@ -160,3 +160,19 @@ target = FeatureClass(gpkg, name='airport_p')
 
 geojson_to_features(Path.home().joinpath('point.geojson'), target=target)
 ```
+
+## Delimited File
+### `table_to_delimited_file`
+Export rows from a table or feature class to a delimited file optionally
+using a where clause, sorting the rows, and using field or alias names
+as the headers.
+
+```python
+from pathlib import Path
+from spyops.conversion import table_to_delimited_file
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = FeatureClass(gpkg, name='airport_p')
+
+table_to_delimited_file(source, target=Path.home().joinpath('airport_p.csv'))
+```
