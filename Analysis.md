@@ -385,7 +385,7 @@ source = gpkg['admin_a']
 target = Table(geopackage=gpkg, name='stats')
 
 tbl = statistics(source, target=target, group_fields=['ISO_CC', 'ISO_SUB'], 
-                 stats_fields=[Average('LAND_RANK'), Mode('DISPUTED)')])
+                 stats_fields=[Average('LAND_RANK'), Mode('DISPUTED')])
 ```
 
 The following statistics are supported for numeric fields:
