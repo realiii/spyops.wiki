@@ -16,7 +16,7 @@ target = FeatureClass(gpkg, name='reordered_admin_a')
 
 with (Swap(Setting.EXTENT, Extent.from_bounds(-180, -50, 0, 0, crs=CRS(4326))), 
       Swap(Setting.OUTPUT_COORDINATE_SYSTEM, CRS(3395))):
-    fc = export_features(source, target=target, where="""ISO_CC = 'BR'""", 
+    fc = export_features(source, target=target, where_clause="""ISO_CC = 'BR'""", 
                          sort_fields=[Ascending('NAME'), Descending('ADMINTYPE')])
 ```
 
@@ -32,7 +32,7 @@ gpkg = GeoPackage('/some/path/world_tables.gpkg')
 source = gpkg['admin']
 target = Table(gpkg, name='reordered_admin')
 
-tbl = export_table(source, target=target, where="""ISO_CC = 'AR'""", 
+tbl = export_table(source, target=target, where_clause="""ISO_CC = 'AR'""", 
                    sort_fields=[Ascending('NAME'), Descending('ADMINTYPE')])
 ```
 
