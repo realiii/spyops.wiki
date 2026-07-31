@@ -119,7 +119,7 @@ fc = intersect(source, operator=operator, target=target)
 target = FeatureClass(geopackage=gpkg, name='sh_intersection_only_pt')
 fc = intersect(source, operator=operator, target=target,
                attribute_option=AttributeOption.ONLY_FID,
-               output_option=OutputTypeOption.POINT)
+               output_type_option=OutputTypeOption.POINT)
 
 # algorithm options, applies to polygon inputs (source / operator)
 target = FeatureClass(geopackage=gpkg, name='sh_intersection_classic_pt')
