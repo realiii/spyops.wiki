@@ -638,7 +638,7 @@ Supported reclassification methods:
 from fudgeo import Field, GeoPackage
 from fudgeo.enumeration import FieldType
 from spyops.management import (
-  DefinedIntervalReclass, ManualReclass, StandardDeviationRelcass, 
+  DefinedIntervalReclass, ManualReclass, StandardDeviationReclass, 
   StandardDeviationOptions, reclassify_field)
 
 gpkg = GeoPackage('/some/path/inputs.gpkg')
@@ -650,15 +650,15 @@ source.add_fields([code, label])
 
 defined = DefinedIntervalReclass(12.345, reverse=True)
 reclassify_field(source, field='distance', output_field=code,
-                 label_field=label, relcass=defined)
+                 label_field=label, reclass=defined)
 
 manual = ManualReclass([(10, 1), (30, 2), (100, 5)])
 reclassify_field(source, field='distance', output_field=code,
-                 label_field=label, relcass=manual)
+                 label_field=label, reclass=manual)
 
-std_dev = StandardDeviationRelcass(StandardDeviationOptions.THIRD)
+std_dev = StandardDeviationReclass(StandardDeviationOptions.THIRD)
 reclassify_field(source, field='distance', output_field=code,
-                 label_field=label, relcass=std_dev)
+                 label_field=label, reclass=std_dev)
 ```
 
 ### `standardize_field`
