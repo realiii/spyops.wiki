@@ -609,7 +609,7 @@ or feature class. Fields subsetted by the chosen output type.  Optionally, provi
 a where clause to operate on a portion of the data.
 
 ```python
-from fudgeo import GeoPackagem Table
+from fudgeo import GeoPackage, Table
 from spyops.management import StatisticOutputOption, field_statistics_to_table
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
@@ -791,7 +791,7 @@ Sort features or records in ascending or descending order, based on one or
 more fields. Optionally sort feature classes by geometry.
 
 ```python
-from fudgeo import FeatureClass
+from fudgeo import FeatureClass, GeoPackage
 from spyops.management import Ascending, SpatialSortOption, sort
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
