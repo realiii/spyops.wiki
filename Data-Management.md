@@ -22,6 +22,26 @@ add_xy_coordinates(gpkg['transmission_l'], weight_option=WeightOption.TWO_D)
 add_xy_coordinates(gpkg['transmission_z_l'], weight_option=WeightOption.THREE_D)
 ```
 
+### `adjust_3d_z`
+Adjust the Z values in 3D features using the specified adjuster function.
+Use the optional where clause to filter features to be adjusted.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import adjust_3d_z
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_zm_a']
+
+def change(zs):
+    """
+    Increase Z values by 12.345 and negate
+    """
+    return -(zs + 12.345)
+
+adjust_3d_z(source, adjuster=change, where_clause="""FID <= 10""")
+```
+
 ### `calculate_geometry_attributes`
 Calculates geometry attributes for a feature class.  Options vary based on
 the geometry type and dimensionality of the geometry, that is, does the
@@ -110,7 +130,7 @@ gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['structures_a']
 target = FeatureClass(geopackage=gpkg, name='copy_structures_a')
 
-where_clause = """ENTITY = 'Golf course' AND VALIDATE = 1987"""
+where_clause = """ENTITY = 'Golf course' AND VALDATE = 1987"""
 fc = copy_features(source, target=target, where_clause=where_clause)
 ```
 
@@ -146,6 +166,21 @@ target = FeatureClass(geopackage=gpkg, name='envelope_a')
 fc = feature_envelope_to_polygon(source=source, target=target, as_multi_part=True)
 ```
 
+### `feature_to_line`
+Creates a feature class containing lines generated from the intersections
+of input line features and / or the boundary of polygon features
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import feature_to_line
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['index_a'], gpkg['structures_a']
+
+target = FeatureClass(geopackage=gpkg, name='combo_l')
+fc = feature_to_line(source=source, target=target, xy_tolerance=10**-6)
+```
+
 ### `feature_to_point`
 Create a feature class containing points which represent the centroid of
 each input feature or a point located inside each input feature.
@@ -159,6 +194,22 @@ source = gpkg['transmission_ml']
 
 target = FeatureClass(geopackage=gpkg, name='inside_p')
 fc = feature_to_point(source=source, target=target, inside=True)
+```
+
+### `feature_to_polygon`
+Creates a feature class containing polygons generated from enclosed areas
+defined by the features of input line and / or polygon features. Optionally, 
+adds attributes to the generated polygons based on the label point feature class.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import feature_to_polygon
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['index_a'], gpkg['structures_a']
+
+target = FeatureClass(geopackage=gpkg, name='combo_a')
+fc = feature_to_polygon(source=source, target=target, xy_tolerance=10**-6)
 ```
 
 ### `feature_vertices_to_points`
@@ -217,6 +268,27 @@ assert source.is_multi_part is True
 assert fc.is_multi_part is False
 ```
 
+### `points_to_line`
+Create a line feature class from the points in a feature class based on 
+specified grouping (one or more fields).  Optionally, sort the points by 
+one or more fields.  Add attributes to the line features using the 
+specified attribute source option.  Lines can be generated as segments (two point) 
+or continuous and be closed or open.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import Ascending, AttributeSource, points_to_line
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['river_p']
+
+target = FeatureClass(geopackage=gpkg, name='river_l')
+fc = points_to_line(source, target=target, group_fields=('NAME', 'SYSTEM'),
+                    sort_fields=Ascending('vertex_index'), 
+                    close_line=False, construct_continuous=True,
+                    attribute_source=AttributeSource.BOTH)
+```
 
 ### `polygon_to_line`
 Create a line feature class from the rings of polygon features.
@@ -404,6 +476,68 @@ fields = [Field(name='STATUS', data_type=FieldType.text, alias='Quality Assuranc
           Field(name='YEAR', data_type=FieldType.integer, alias='Aerial Photo Year')]
 add_field(source, fields=fields, elements=[admin])
 ```
+
+### `add_gps_metadata_fields`
+Add GNSS GPS Metadata fields to a Feautre Class, if a field name already
+exists in the Feature Class, it is not overwritten.  If not already
+enabled, the Schema Extension is enabled in the GeoPackage.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import add_gps_metadata_fields
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+add_gps_metadata_fields(source)
+```
+
+The following fields are added to all feature classes regardless of geometry type:
+
+| Name                      | Alias                           | Type     |
+|---------------------------|---------------------------------|----------|
+| `GNSS_POSITIONSOURCETYPE` | Position Source Type            | TEXT     |
+| `GNSS_RECEIVER`           | Receiver Name                   | TEXT     |
+| `GNSS_LATITUDE`           | Latitude                        | REAL     |
+| `GNSS_LONGITUDE`          | Longitude                       | REAL     |
+| `GNSS_ALTITUDE`           | Altitude                        | REAL     |
+| `GNSS_H_RMS`              | Horizontal Accuracy (m)         | REAL     |
+| `GNSS_V_RMS`              | Vertical Accuracy (m)           | REAL     |
+| `GNSS_FIXDATETIME`        | Fix Time                        | DATETIME |
+| `GNSS_FIXTYPE`            | Fix Type                        | TEXT     |
+| `GNSS_CORRECTIONAGE`      | Correction Age                  | REAL     |
+| `GNSS_STATIONID`          | Station ID                      | INTEGER  |
+| `GNSS_NUMSATS`            | Number of Satellites            | INTEGER  |
+| `GNSS_PDOP`               | PDOP                            | REAL     |
+| `GNSS_HDOP`               | HDOP                            | REAL     |
+| `GNSS_VDOP`               | VDOP                            | REAL     |
+| `GNSS_DIRECTION`          | Direction of travel (°)         | REAL     |
+| `GNSS_SPEED`              | Speed (km/h)                    | REAL     |
+| `SNSR_AZIMUTH`            | Compass reading (°)             | REAL     |
+| `GNSS_AVG_H_RMS`          | Average Horizontal Accuracy (m) | REAL     |
+| `GNSS_AVG_V_RMS`          | Average Vertical Accuracy (m)   | REAL     |
+| `GNSS_AVG_POSITIONS`      | Averaged Positions              | INTEGER  |
+| `GNSS_H_STDDEV`           | Standard Deviation (m)          | REAL     |
+
+The following fields are added to `[Multi]LineString` and `[Multi]Polygon` feature classes:
+
+| Name                    | Alias                           | Type     |
+|-------------------------|---------------------------------|----------|
+| `GNSS_AVG_H_RMS`        | Average Horizontal Accuracy (m) | REAL     |
+| `GNSS_AVG_V_RMS`        | Average Vertical Accuracy (m)   | REAL     |
+| `GNSS_WORST_H_RMS`      | Worst Horizontal Accuracy (m)   | REAL     |
+| `GNSS_WORST_V_RMS`      | Worst Vertical Accuracy (m)     | REAL     |
+| `GNSS_WORST_FIXTYPE`    | Worst Fix Type                  | TEXT     |
+| `GNSS_MANUAL_LOCATIONS` | Number of Manual Locations      | INTEGER  |
+
+Relevant enumeration constraints are enabled for the following fields:
+
+- `GNSS_NUM_SATS_FIELD`
+- `GNSS_POLY_LINE_FIELDS`
+- `GNSS_POSITION_SOURCE_TYPE_FIELD`
+- `GNSS_WORST_FIX_TYPE_FIELD`
+
+
 ### `alter_field`
 Change the name of a field, add / update the alias name for a field, or add / update
 a field comment (longer description).
@@ -419,6 +553,21 @@ new_name = 'DATA_SOURCE_NAME'
 alter_field(source, field='DATANAME', value=new_name)
 alter_field(source, field=new_name, field_property=FieldProperty.ALIAS, 
             value='Data Source Name')
+```
+
+### `calculate_end_time`
+Calculates an End Value for each row / feature in a Table / Feature Class.
+The End Values derived from the next value in the Start Field row / feature 
+as defined by the underlying table order or based on supplied sort fields.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import calculate_end_time
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['roads_l']
+
+calculate_end_time(source, start_field='START_DATE', end_field='END_DATE')
 ```
 
 ### `calculate_field`
@@ -454,6 +603,103 @@ source = gpkg['hydro_a']
 delete_field(source, fields=['STATUS', 'YEAR'])
 ```
 
+### `field_statistics_to_table`
+Create a table of summary statistics for the selected fields from a table
+or feature class. Fields subsetted by the chosen output type.  Optionally, provide
+a where clause to operate on a portion of the data.
+
+```python
+from fudgeo import GeoPackage, Table
+from spyops.management import StatisticOutputOption, field_statistics_to_table
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+target = Table(geopackage=gpkg, name='numeric_stats')
+tbl = field_statistics_to_table(
+  source, target=target, fields=source.fields[1:], group_fields=['FILE_NAME', 'CODE'], 
+  where_clause="""FEATURE_ID > 100""", output_type_option=StatisticOutputOption.NUMERIC) 
+```
+
+### `reclassify_field`
+Reclassify values in a field by applying a reclassification methodology.
+Generates a range label for the reclassified values.  Optionally,
+provide a where clause to operate on a subset of the data.
+
+Supported reclassification methods:
+- Defined Interval (`DefinedIntervalReclass`)
+- Equal Interval (`EqualIntervalReclass`)
+- Natural Breaks (`NaturalBreaksReclass`)
+- Manual (`ManualReclass`)
+- Quantile (`QuantileReclass`)
+- Standard Deviation (`StandardDeviationReclass`)
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from spyops.management import (
+  DefinedIntervalReclass, ManualReclass, StandardDeviationReclass, 
+  StandardDeviationOptions, reclassify_field)
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['river_p']
+
+code = Field(name='code', data_type=FieldType.integer)
+label = Field(name='label', data_type=FieldType.text)
+source.add_fields([code, label])
+
+defined = DefinedIntervalReclass(12.345, reverse=True)
+reclassify_field(source, field='distance', output_field=code,
+                 label_field=label, reclass=defined)
+
+manual = ManualReclass([(10, 1), (30, 2), (100, 5)])
+reclassify_field(source, field='distance', output_field=code,
+                 label_field=label, reclass=manual)
+
+std_dev = StandardDeviationReclass(StandardDeviationOptions.THIRD)
+reclassify_field(source, field='distance', output_field=code,
+                 label_field=label, reclass=std_dev)
+```
+
+### `standardize_field`
+Standardizes the values in a field by using one of the standardization methods.  
+Resulting values are written to an output field in the same feature class or table.  
+Optionally, provide a where clause to operate on a subset of the data.
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from spyops.management import StandardizationMethod, standardize_field
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['river_p']
+
+output_field = Field(name='distance_standard', data_type=FieldType.real)
+source.add_fields([output_field])
+
+standardize_field(source, field='distance', output_field=output_field, 
+                  method=StandardizationMethod.ROBUST)
+```
+
+### `transform_field`
+Transforms values in a field by applying a mathematical function.
+Optionally, provide a where clause to operate on a subset of the data.
+
+```python
+from fudgeo import Field, GeoPackage
+from fudgeo.enumeration import FieldType
+from spyops.management import TransformationMethod, transform_field
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['river_p']
+
+output_field = Field(name='distance_transform', data_type=FieldType.real)
+source.add_fields([output_field])
+
+transform_field(source, field='distance', output_field=output_field,
+                method=TransformationMethod.INVERSE, shift=123.456)
+```
+
 ## General
 ### `copy`
 Creates a copy of a table or feature class in the same or different GeoPackage.
@@ -487,6 +733,47 @@ with Swap(Setting.CURRENT_WORKSPACE, gpkg):
     delete(['hydro_a', 'hydro_zm_a'])
 ```
 
+### `delete_identical`
+Delete Identical rows / features in a Table / Feature Class based on
+selected field names. Use XY, Z, and M tolerances to find geometries that
+are not quite but almost identical.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import delete_identical
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+delete_identical(source, fields=['CODE', 'ENTITY'], include_geometry=True, 
+                 xy_tolerance=0.000001)
+```
+
+### `find_identical`
+Find Identical rows / features in a Table / Feature Class based on selected
+field names. Use XY, Z, and M tolerances to find geometries that are not
+quite but almost identical.
+
+The target table contains ORIG_FID and REPEAT_FID columns where the ORIG_FID
+is the original identifier and the REPEAT_FID is the identifier of one or
+more identical rows / features. Only the first repeated identifier is
+included in the ORIG_FID column along with its partner repeats.
+
+The target table does not include identifiers for rows / features that do
+not have repeats.
+
+```python
+from fudgeo import GeoPackage, Table
+from spyops.management import find_identical
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_zm_a']
+
+target = Table(geopackage=gpkg, name='repeats')
+tbl = find_identical(source, target=target, fields=['CODE', 'ENTITY'], 
+                     include_geometry=True, z_tolerance=1)
+```
+
 ### `rename`
 Renames a table or feature class in a GeoPackage.
 
@@ -497,6 +784,22 @@ gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_a']
 
 fc = rename(source, name='hydrology_a')
+```
+
+### `sort`
+Sort features or records in ascending or descending order, based on one or
+more fields. Optionally sort feature classes by geometry.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import Ascending, SpatialSortOption, sort
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+
+target = FeatureClass(geopackage=gpkg, name='hydro_sorted_a')
+fc = sort(source, target=target, sort_fields=Ascending('CODE'), 
+          spatial_sort_option=SpatialSortOption.UPPER_RIGHT_ASCENDING)
 ```
 
 ## Generalization
@@ -523,26 +826,7 @@ The `statistics` parameter is optional, it is used to specify the statistics to 
 calculated on attributes from the feature class.  The fields used for statistics 
 do not need to be part of those specified for `group_fields`.  
 
-The following statistics are supported for numeric fields:
-
-- `Average` (aliased as `Avg` and `Mean`)
-- `Median`
-- `Minimum` (aliased as `Min`)
-- `Maximum` (aliased as `Max`)
-- `Range`
-- `StandardDeviation` (aliased as `StdDev`)
-- `Variance` (aliased as `Var`)
-- `Summation` (aliased as `Sum`)
-
-And the following statistics are supported for all field types:
-
-- `Mode`
-- `First`
-- `Last`
-- `Count`
-- `Unique`
-- `Concatenate` (aliased as `Concat`)
-
+For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
 
 ## Indexes
 ### `add_attribute_index`
@@ -714,19 +998,6 @@ source = gpkg['hydro_a']
 count = get_count(source)
 print(count)
 # 12950
-```
-
-### `truncate_table`
-Truncate a Table or Feature Class.
-
-```python
-from fudgeo import GeoPackage
-from spyops.management import truncate_table
-
-gpkg = GeoPackage('/some/path/world_tables.gpkg')
-source = gpkg['admin']
-
-truncate_table(source)
 ```
 
 ## Workspace

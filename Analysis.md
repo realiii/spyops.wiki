@@ -350,3 +350,79 @@ rings = multiple_buffer(
     source, target=target, distance_unit=DistanceUnit.MILES, distances=[20, 35, 50],  
     buffer_type=BufferTypeOption.GEODESIC, overlapping=False)
 ```
+
+## Statistics
+### `frequency`
+Calculate the frequency of unique field values from a table or feature class.  
+Optionally, add summary statistics.
+
+```python
+from fudgeo import Field, GeoPackage, Table
+from spyops.analysis import Sum, frequency
+
+gpkg = GeoPackage('../world_features.gpkg')
+
+source = gpkg['admin_a']
+target = Table(geopackage=gpkg, name='stats')
+
+tbl = frequency(source, target=target, group_fields=['COUNTRY', 'ADMINTYPE'], 
+                stats_fields=Sum('Shape_Area'))
+```
+
+For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
+
+### `statistics`
+Calculate summary statistics for selected fields in a table or feature class.  
+Optionally, perform summary statistics on groups of records using one or more fields.
+
+```python
+from fudgeo import Field, GeoPackage, Table
+from spyops.analysis import Average, Mode, statistics
+
+gpkg = GeoPackage('../world_features.gpkg')
+
+source = gpkg['admin_a']
+target = Table(geopackage=gpkg, name='stats')
+
+tbl = statistics(source, target=target, group_fields=['ISO_CC', 'ISO_SUB'], 
+                 stats_fields=[Average('LAND_RANK'), Mode('DISPUTED')])
+```
+
+The following statistics are supported for numeric fields:
+
+- `Average` (aliased as `Avg` and `Mean`)
+- `CountOutlier` (aliased as `Outliers`)
+- `FirstQuartile` (aliased as `Q1`)
+- `InterquartileRange` (aliased as `IQR`)
+- `Kurtosis` (aliased as `Kurt`)
+- `Median`
+- `Range`
+- `Skewness` (aliased as `Skew`)
+- `StandardDeviation` (aliased as `StdDev`)
+- `Summation` (aliased as `Sum`)
+- `ThirdQuartile` (aliased as `Q3`)
+- `Variance` (aliased as `Var`)
+- `Variation` (aliased as `CV` and `CoefficientOfVariation`)
+
+The following statistics are supported for date fields:
+
+- `Average` (aliased as `Avg` and `Mean`)
+- `CountOutlier` (aliased as `Outliers`)
+- `FirstQuartile` (aliased as `Q1`)
+- `Median`
+- `Range`
+- `ThirdQuartile` (aliased as `Q3`)
+
+And the following statistics are supported for all field types:
+
+- `Concatenate` (aliased as `Concat`)
+- `Count`
+- `CountNonNull`
+- `CountNull`
+- `First`
+- `Last`
+- `LeastCommon` (aliased as `Least`)
+- `Maximum` (aliased as `Max`)
+- `Minimum` (aliased as `Min`)
+- `Mode` (aliased as `MostCommon` and `Most`)
+- `Unique`
