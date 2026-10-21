@@ -79,6 +79,27 @@ tbl = table_select(source, target=target, where_clause="""FIPS_CNTRY = 'PE'""")
 
 
 ## Overlay
+### `count_overlapping_features`
+Creates a planarized representation of the source feature class(es) with a
+count of overlapping features and count of overlapping features class(es).
+Optionally create an overlap table of cross-references between the
+target feature class FID and the overlapping source features FID.
+
+
+```python
+from fudgeo import GeoPackage, FeatureClass, MemoryGeoPackage, Table
+from spyops.analysis import count_overlapping_features
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+mem = MemoryGeoPackage.create()
+source = gpkg['hydro_a'], gpkg['index_a']
+
+target = FeatureClass(geopackage=gpkg, name='cof_a')
+table = Table(geopackage=gpkg, name='overlaps')
+
+fc, tbl = count_overlapping_features(source, target=target, overlap=table, min_count=2)
+```
+
 ### `erase`
 Removes the portion of the input feature class that overlaps with the
 operator feature class.
