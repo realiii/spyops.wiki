@@ -478,7 +478,7 @@ add_field(source, fields=fields, elements=[admin])
 ```
 
 ### `add_gps_metadata_fields`
-Add GNSS GPS Metadata fields to a Feautre Class, if a field name already
+Add GNSS GPS Metadata fields to a Feature Class, if a field name already
 exists in the Feature Class, it is not overwritten.  If not already
 enabled, the Schema Extension is enabled in the GeoPackage.
 
