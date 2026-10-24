@@ -352,6 +352,28 @@ target = FeatureClass(geopackage=gpkg, name='segments_l')
 fc = split_line_at_vertices(source=source, target=target)
 ```
 
+### `unsplit_line`
+Join line features that have coincident end points.  Optionally perform
+the operation within a group of lines based one or more group fields and
+generate statistics for attributes.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.environment import Setting
+from spyops.environment.context import Swap
+from spyops.management import Average, Concatenate, unsplit_line
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+target = FeatureClass(geopackage=gpkg, name='joined_l')
+
+fields = 'ENTITY', 'ENTITY_NAME', 'DATANAME'
+statistics = Average('ACCURACY'), Concatenate('CODE')
+
+with Swap(Setting.CURRENT_WORKSPACE, gpkg):
+    unsplit_line('transmission_l', target=target, group_fields=fields, statistics=statistics)
+```
+
 ### `xy_table_to_point`
 Converts a table with XY coordinates into a point feature class.  Optionally
 allows for Z and / or M values to be added to each point.  The input fields
