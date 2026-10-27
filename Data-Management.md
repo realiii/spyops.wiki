@@ -337,6 +337,25 @@ source = gpkg['structures_zm_ma']
 repair_geometry(source, drop_empty=False)
 ```
 
+### `split_line_at_point`
+Split line features based on intersection and/or distance to point features.
+When distance is specified all the points within that distance from a line
+are used to split the line.  When distance is not specified (e.g. None)
+only the closest point to each line is used.  When distance is 0 then only
+the points that intersect the line are used.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import split_line_at_point
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_l']
+operator = gpkg['toponymy_p']
+target = FeatureClass(geopackage=gpkg, name='splits_l')
+
+fc = split_line_at_point(source=source, operator=operator, target=target, distance='100 Meters')
+```
+
 ### `split_line_at_vertices`
 Create a feature class by splitting line or polygon features into line
 segments at each vertice.
