@@ -372,6 +372,34 @@ rings = multiple_buffer(
     buffer_type=BufferTypeOption.GEODESIC, overlapping=False)
 ```
 
+### `near`
+Generate polygons around the input features using the input distances.  The
+polygons can be created as overlapping or non-overlapping. For polygon feature 
+classes the input feature can be removed from the buffer by using the 
+`only_outside` option set to `True`.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.analysis import LengthUnit, SearchRadiusOption, Meters, near
+
+gpkg = GeoPackage('../ntdb_zm.gpkg')
+
+source = gpkg['toponymy_p']
+# exclusively find the closest feature within the same feature class
+# using a maximum of 1000 meter search radius
+near(source, operator=source, search_radius=Meters(1000), 
+     search_option=SearchRadiusOption.GEODESIC)
+
+source = gpkg['toponymy_6654_p']
+operator = gpkg['hydro_lcc_a']
+# find the closest feature within the hydro_lcc_a feature class, report
+# distances in internation feet
+rings = near(source, operator=operator, 
+             search_option=SearchRadiusOption.PLANAR, 
+             length_unit=LengthUnit.FEET)
+```
+
 ## Statistics
 ### `frequency`
 Calculate the frequency of unique field values from a table or feature class.  
