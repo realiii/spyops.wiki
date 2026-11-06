@@ -339,6 +339,44 @@ target = FeatureClass(geopackage=gpkg, name='thiessen_structures_a')
 fc = create_thiessen_polygons(source, target=target, include_attributes=True)
 ```
 
+### `generate_near_table`
+Creates a table of proximity attributes measuring from the source feature
+class to the operator feature classes.  Table includes source feature
+identifier and operator feature identifiers, feature class name, coordinates
+of the nearest point on the feature, the distance to the feature, and
+the angle to the feature.
+
+Default is to return only the nearest operator feature for each source
+feature (e.g. closest_count=1).  Set closest_count=None to return all
+operator features within the search radius or use another number to
+return a subset of operator features within the search radius (e.g.
+closest_count=5 will return the 5 nearest operator features).
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage, Table
+from spyops.analysis import LengthUnit, SearchRadiusOption, Meters, generate_near_table
+
+gpkg = GeoPackage('../ntdb_zm.gpkg')
+
+source = gpkg['toponymy_p']
+target = Table(name='topo_nearest', geopackage=gpkg)
+# exclusively find the closest feature within the same feature class
+# using a maximum of 1000 meter search radius
+tbl = generate_near_table(
+    source, operator=source, target=target, search_radius=Meters(1000), 
+    search_option=SearchRadiusOption.GEODESIC)
+
+source = gpkg['toponymy_6654_p']
+operator = gpkg['hydro_lcc_a']
+target = Table(name='topo_hydro_nearest', geopackage=gpkg)
+# find the 5 closest features within the hydro_lcc_a feature class, report
+# distances in international feet
+tbl = generate_near_table(
+    source, operator=operator, target=target, closest_count=5, 
+    search_option=SearchRadiusOption.PLANAR, length_unit=LengthUnit.FEET)
+```
+
 ### `multiple_buffer`
 Generate polygons around the input features using the input distances.  The
 polygons can be created as overlapping or non-overlapping. For polygon feature 
