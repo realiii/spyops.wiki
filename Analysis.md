@@ -373,10 +373,10 @@ rings = multiple_buffer(
 ```
 
 ### `near`
-Generate polygons around the input features using the input distances.  The
-polygons can be created as overlapping or non-overlapping. For polygon feature 
-classes the input feature can be removed from the buffer by using the 
-`only_outside` option set to `True`.
+Adds proximity attributes to a feature class that capture the nearest
+feature from another feature class along with coordinates of the nearest
+point on that feature, the distance to the feature, and the angle to
+the nearest feature.
 
 
 ```python
