@@ -394,10 +394,9 @@ near(source, operator=source, search_radius=Meters(1000),
 source = gpkg['toponymy_6654_p']
 operator = gpkg['hydro_lcc_a']
 # find the closest feature within the hydro_lcc_a feature class, report
-# distances in internation feet
-rings = near(source, operator=operator, 
-             search_option=SearchRadiusOption.PLANAR, 
-             length_unit=LengthUnit.FEET)
+# distances in international feet
+near(source, operator=operator, search_option=SearchRadiusOption.PLANAR, 
+     length_unit=LengthUnit.FEET)
 ```
 
 ## Statistics
