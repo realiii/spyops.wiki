@@ -512,3 +512,30 @@ And the following statistics are supported for all field types:
 - `Minimum` (aliased as `Min`)
 - `Mode` (aliased as `MostCommon` and `Most`)
 - `Unique`
+
+
+### `tabulate_intersection`
+Performs an intersection of the source and operator feature classes,
+grouping the source by group fields and the operator by class fields.
+Generates a table of the intersection results that includes geometry
+attributes, counts, and statistics from the operator feature class.
+
+
+```python
+from fudgeo import GeoPackage, Table
+from spyops.analysis import First, LengthUnit, tabulate_intersection
+
+gpkg = GeoPackage('../world_features.gpkg')
+
+source = gpkg['admin_a']
+operator = gpkg['railroads_l']
+target = Table(geopackage=gpkg, name='stats')
+
+tbl = tabulate_intersection(
+    source, operator=operator, target=target, 
+    group_fields=['ISO_CC', 'ISO_SUB'], class_fields=['RR_FEATURE'],
+    stats_fields=[First('NAME1')], length_unit=LengthUnit.MILES)
+```
+
+
+For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
