@@ -443,7 +443,7 @@ Calculate the frequency of unique field values from a table or feature class.
 Optionally, add summary statistics.
 
 ```python
-from fudgeo import Field, GeoPackage, Table
+from fudgeo import GeoPackage, Table
 from spyops.analysis import Sum, frequency
 
 gpkg = GeoPackage('../world_features.gpkg')
@@ -462,7 +462,7 @@ Calculate summary statistics for selected fields in a table or feature class.
 Optionally, perform summary statistics on groups of records using one or more fields.
 
 ```python
-from fudgeo import Field, GeoPackage, Table
+from fudgeo import GeoPackage, Table
 from spyops.analysis import Average, Mode, statistics
 
 gpkg = GeoPackage('../world_features.gpkg')
