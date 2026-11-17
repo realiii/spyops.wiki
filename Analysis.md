@@ -515,9 +515,9 @@ And the following statistics are supported for all field types:
 
 
 ### `tabulate_intersection`
-Performs an intersection of the source and operator feature classes,
+Perform an intersection of the source and operator feature classes,
 grouping the source by group fields and the operator by class fields.
-Generates a table of the intersection results that includes geometry
+Generate a table of the intersection results that includes geometry
 attributes, counts, and statistics from the operator feature class.
 
 
