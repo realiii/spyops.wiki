@@ -514,6 +514,39 @@ And the following statistics are supported for all field types:
 - `Unique`
 
 
+### `summarize_within`
+Overlay a polygon feature class with an operator feature class to generate
+a summary of the feature count (all geometry types), point count (points),
+length (lines and polygons), and area (polygons) within each source polygon.
+
+Optionally, include attribute field statistics in the output feature class
+based on specified statistics fields.
+
+Optionally, create a table which summarizes the stats field based on
+source polygons and a field specified from the operator feature class.
+Field statistics, if provided, will be calculated per polygon and field
+value combination.  Feature counts and geometry attributes will also
+be included in the table.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage, Table
+from spyops.analysis import First, LengthUnit, summarize_within
+
+gpkg = GeoPackage('../world_features.gpkg')
+
+source = gpkg['admin_a']
+operator = gpkg['airports_p']
+target = FeatureClass(geopackage=gpkg, name='summary_a')
+target_table = Table(geopackage=gpkg, name='stats_iso_cc')
+
+fc, tbl = summarize_within(
+    source, operator=operator, target=target, keep_all=False, 
+    stats_fields=[First('NAME')], field='ISO_CC', target_table=target_table)
+```
+
+For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
+
 ### `tabulate_intersection`
 Perform an intersection of the source and operator feature classes,
 grouping the source by group fields and the operator by class fields.
@@ -536,6 +569,5 @@ tbl = tabulate_intersection(
     group_fields=['ISO_CC', 'ISO_SUB'], class_fields=['RR_FEATURE'],
     stats_fields=[First('NAME1')], length_unit=LengthUnit.MILES)
 ```
-
 
 For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
