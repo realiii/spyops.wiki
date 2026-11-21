@@ -174,7 +174,7 @@ fc = intersect(source, operator=operator, target=target,
                output_type_option=OutputTypeOption.POINT)
 
 # algorithm options, applies to polygon inputs (source / operator)
-target = FeatureClass(geopackage=gpkg, name='sh_intersection_classic_pt')
+target = FeatureClass(geopackage=gpkg, name='sh_intersection_classic_a')
 fc = intersect(source, operator=operator, target=target,
                algorithm_option=AlgorithmOption.CLASSIC)
 ```
