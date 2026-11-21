@@ -118,6 +118,37 @@ target = FeatureClass(geopackage=gpkg, name='erased_hydro_a')
 fc = erase(source, operator=operator, target=target)
 ```
 
+
+### `identity`
+Generates a new feature class representing all the input features and
+for those that overlap the operator feature class will be adjusted based
+on the intersection.  Attributes from the operator feature class will be
+added to the output feature class.
+
+```python
+from fudgeo import GeoPackage, FeatureClass
+from spyops.analysis import identity, AlgorithmOption, AttributeOption
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+operator = gpkg['structures_a']
+
+# all attributes
+target = FeatureClass(geopackage=gpkg, name='sh_identity_a')
+fc = identity(source, operator=operator, target=target)
+
+# all attributes except the original FID columns will be copied to the output
+target = FeatureClass(geopackage=gpkg, name='sh_identity_sans_a')
+fc = identity(source, operator=operator, target=target, 
+              attribute_option=AttributeOption.SANS_FID)
+
+# algorithm options, applies source and operator
+target = FeatureClass(geopackage=gpkg, name='sh_identity_classic_a')
+fc = identity(source, operator=operator, target=target, 
+              algorithm_option=AlgorithmOption.CLASSIC)
+```
+
+
 ### `intersect`
 Extracts the portion of the input feature class that overlaps with the
 operator feature class.  Optionally, extends the output feature class
