@@ -239,6 +239,25 @@ fc = union(source, operator=operator, target=target,
            algorithm_option=AlgorithmOption.CLASSIC)
 ```
 
+### `update`
+Finds the intersection of the source and operator feature classes.  For the
+intersecting features the source geometries are modified and the operator
+features are added to the target geometries.  The target feature class
+attribute table will only have columns that are common between the source
+and the operator feature classes.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.analysis import update
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = gpkg['intersect_holes_a']
+operator = gpkg['intersect_holes_shifted_a']
+
+target = FeatureClass(gpkg, name='sans_borders_a')
+fc = update(source, operator=operator, target=target, keep_borders=False)
+```
+
 
 ## Proximity
 ### `buffer`
