@@ -742,6 +742,22 @@ transform_field(source, field='distance', output_field=output_field,
 ```
 
 ## General
+### `append`
+Inserts features or records from one feature class or table into another.
+Feature classes must have the same geometry type.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import FieldMatchOption, FieldCompareOption, append
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+target = gpkg['hydro_4617_zm_a']
+
+append(source, target=target, field_match_option=FieldMatchOption.NO_TEST, 
+       field_compare_option=FieldCompareOption.COMPATIBLE)
+```
+
 ### `copy`
 Creates a copy of a table or feature class in the same or different GeoPackage.
 The function copies the schema, data, and optionally applies a where clause to
