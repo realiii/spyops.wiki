@@ -747,7 +747,7 @@ Inserts features or records from one feature class or table into another.
 Feature classes must have the same geometry type.
 
 ```python
-from fudgeo import FeatureClass, GeoPackage
+from fudgeo import GeoPackage
 from spyops.management import FieldMatchOption, FieldCompareOption, append
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
