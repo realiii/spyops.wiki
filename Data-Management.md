@@ -337,6 +337,25 @@ source = gpkg['structures_zm_ma']
 repair_geometry(source, drop_empty=False)
 ```
 
+### `split_line_at_point`
+Split line features based on intersection and/or distance to point features.
+When distance is specified all the points within that distance from a line
+are used to split the line.  When distance is not specified (e.g. None)
+only the closest point to each line is used.  When distance is 0 then only
+the points that intersect the line are used.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import split_line_at_point
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_l']
+operator = gpkg['toponymy_p']
+target = FeatureClass(geopackage=gpkg, name='splits_l')
+
+fc = split_line_at_point(source=source, operator=operator, target=target, distance='100 Meters')
+```
+
 ### `split_line_at_vertices`
 Create a feature class by splitting line or polygon features into line
 segments at each vertice.
@@ -350,6 +369,28 @@ source = gpkg['transmission_ml']
 
 target = FeatureClass(geopackage=gpkg, name='segments_l')
 fc = split_line_at_vertices(source=source, target=target)
+```
+
+### `unsplit_line`
+Join line features that have coincident end points.  Optionally perform
+the operation within a group of lines based one or more group fields and
+generate statistics for attributes.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.environment import Setting
+from spyops.environment.context import Swap
+from spyops.management import Average, Concatenate, unsplit_line
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+target = FeatureClass(geopackage=gpkg, name='joined_l')
+
+fields = 'ENTITY', 'ENTITY_NAME', 'DATANAME'
+statistics = Average('ACCURACY'), Concatenate('CODE')
+
+with Swap(Setting.CURRENT_WORKSPACE, gpkg):
+    unsplit_line('transmission_l', target=target, group_fields=fields, statistics=statistics)
 ```
 
 ### `xy_table_to_point`
@@ -478,7 +519,7 @@ add_field(source, fields=fields, elements=[admin])
 ```
 
 ### `add_gps_metadata_fields`
-Add GNSS GPS Metadata fields to a Feautre Class, if a field name already
+Add GNSS GPS Metadata fields to a Feature Class, if a field name already
 exists in the Feature Class, it is not overwritten.  If not already
 enabled, the Schema Extension is enabled in the GeoPackage.
 
@@ -702,6 +743,22 @@ transform_field(source, field='distance', output_field=output_field,
 ```
 
 ## General
+### `append`
+Inserts features or records from one feature class or table into another.
+Feature classes must have the same geometry type.
+
+```python
+from fudgeo import GeoPackage
+from spyops.management import FieldMatchOption, FieldCompareOption, append
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_a']
+target = gpkg['hydro_4617_zm_a']
+
+append(source, target=target, field_match_option=FieldMatchOption.NO_TEST, 
+       field_compare_option=FieldCompareOption.COMPATIBLE)
+```
+
 ### `copy`
 Creates a copy of a table or feature class in the same or different GeoPackage.
 The function copies the schema, data, and optionally applies a where clause to
@@ -931,6 +988,147 @@ output_crs = CRS(6654)
 target = FeatureClass(geopackage=gpkg, name='hydro_6654_a')
 transform = get_transform_best_guess(crs_from_srs(source.spatial_reference_system), output_crs)
 fc = project(source, target=target, coordinate_system=output_crs, transform=transform)
+```
+## Sampling
+### `generate_points_along_lines`
+Create points along lines (linear rings) at the specified intervals based
+on the specified placement option.  
+
+Placement option `DISTANCE` creates points at the specified distance interval, 
+e.g. 100 metres will be placed at 200, 300, 400 meters, etc. Placement option
+`PERCENTAGE` creates points at the specified percentage interval 
+e.g. 15 percent will be placed at 15, 30, 45, 60, 75, and 90 percent of 
+the line length.  
+
+Placement option `FIELD` creates points differently based 
+on the field type and field value:
+
+- Numeric fields are treated as being distances defined in the same units
+  as the source feature class spatial reference. For example, a value of
+  200 will be handled as 200 meters if the source feature class spatial
+  reference is in meters.
+- Text fields are treated as linear units and can contain one or more
+  values separated by semicolons. If there is only one value in the text
+  field, then it will be handled as an interval, for example, the string
+  value '50 feet' will be used to repeat points along the linear feature
+  at 50 ft intervals (e.g. 50, 100, ... 200, 250 ft, etc.)  If there are
+  multiple values in the text field, then they will be treated as a list of
+  specific distances, for example, the string value '50 feet;175 feet' will
+  be used to place two points, one at 50 ft and the other at 175 ft.
+- Units for text values can be mixed across features and within the same
+  field. For example, the string value '50 feet;175 meters' will be used to
+  place two points, one at 50 ft and the other at 175 meters.  If a unit
+  value is missing, then it will be assumed to be in the same units as the
+  source feature class spatial reference.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import generate_points_along_lines
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_l']
+
+target = FeatureClass(geopackage=gpkg, name='transmission_p')
+fc = generate_points_along_lines(source, target=target, placement='200 m', include_ends=True)
+```
+
+### `generate_rectangles_along_lines`
+Create rectangles along lines (linear rings) at the specified intervals
+based on the specified placement option.
+
+Length and Width can be specified as a Linear Unit, Decimal Degrees, a
+number, or a string.  For example, Meters(100), DecimalDegrees(0.001),
+100, or '100 meters'.  The length of the rectangle in the direction of the
+feature and width is perpendicular to the feature.
+
+Placement option DISTANCE creates rectangles at the specified distance
+interval, e.g. 100 metres will be placed at 200, 300, 400 meters, etc.
+
+Placement option PERCENTAGE creates rectangles at the specified percentage
+interval e.g. 15 percent will be placed at 15, 30, 45, 60, 75, and
+90 percent of the line length.
+
+Placement option FIELD creates rectangles differently based on the field
+data type and field value.
+
+- Numeric fields are treated as being distances defined in the same units
+  as the source feature class spatial reference. For example, a value of
+  200 will be handled as 200 meters if the source feature class spatial
+  reference is in meters.
+- Text fields are treated as linear units and can contain one or more
+  values separated by semicolons. If there is only one value in the text
+  field, then it will be handled as an interval, for example, the string
+  value '50 feet' will be used to repeat rectangles along the linear feature
+  at 50 ft intervals (e.g. 50, 100, ... 200, 250 ft, etc.)  If there are
+  multiple values in the text field, then they will be treated as a list of
+  specific distances, for example, the string value '50 feet;175 feet' will
+  be used to place two rectangles, one at 50 ft and the other at 175 ft.
+- Units for text values can be mixed across features and within the same
+  field. For example, the string value '50 feet;175 meters' will be used to
+  place two rectangles, one at 50 ft and the other at 175 meters.  If a unit
+  value is missing, then it will be assumed to be in the same units as the
+  source feature class spatial reference.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import generate_rectangles_along_lines
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_l']
+
+target = FeatureClass(geopackage=gpkg, name='box_a')
+fc = generate_rectangles_along_lines(
+  source, target=target, placement='200 m', length='100 m', width='100 ft')
+```
+
+### `generate_transects_along_lines`
+Create transects along lines (linear rings) at the specified intervals based
+on the specified placement option.
+
+Length can be specified as a Linear Unit, Decimal Degrees, a number,
+or a string.  For example, Meters(100), DecimalDegrees(0.001), 100, or
+'100 meters'.  The length represents the total length of the transect.
+
+Placement option DISTANCE creates transects at the specified distance
+interval, e.g. 100 metres will be placed at 200, 300, 400 meters, etc.
+
+Placement option PERCENTAGE creates transects at the specified percentage
+interval e.g. 15 percent will be placed at 15, 30, 45, 60, 75, and
+90 percent of the line length.
+
+Placement option FIELD creates transects differently based on the field
+data type and field value.
+
+- Numeric fields are treated as being distances defined in the same units
+  as the source feature class spatial reference. For example, a value of
+  200 will be handled as 200 meters if the source feature class spatial
+  reference is in meters.
+- Text fields are treated as linear units and can contain one or more
+  values separated by semicolons. If there is only one value in the text
+  field, then it will be handled as an interval, for example, the string
+  value '50 feet' will be used to repeat transects along the linear feature
+  at 50 ft intervals (e.g. 50, 100, ... 200, 250 ft, etc.)  If there are
+  multiple values in the text field, then they will be treated as a list of
+  specific distances, for example, the string value '50 feet;175 feet' will
+  be used to place two transects, one at 50 ft and the other at 175 ft.
+- Units for text values can be mixed across features and within the same
+  field. For example, the string value '50 feet;175 meters' will be used to
+  place two transects, one at 50 ft and the other at 175 meters.  If a unit
+  value is missing, then it will be assumed to be in the same units as the
+  source feature class spatial reference.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import generate_transects_along_lines
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_l']
+
+target = FeatureClass(geopackage=gpkg, name='xsect_l')
+fc = generate_transects_along_lines(source, target=target, placement='200 m', length='100 ft')
 ```
 
 ## Table
