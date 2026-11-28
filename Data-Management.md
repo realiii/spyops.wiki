@@ -670,10 +670,11 @@ provide a where clause to operate on a subset of the data.
 Supported reclassification methods:
 - Defined Interval (`DefinedIntervalReclass`)
 - Equal Interval (`EqualIntervalReclass`)
-- Natural Breaks (`NaturalBreaksReclass`)
 - Manual (`ManualReclass`)
+- Natural Breaks (`NaturalBreaksReclass`)
 - Quantile (`QuantileReclass`)
 - Standard Deviation (`StandardDeviationReclass`)
+- Unique Values (`UniqueValuesReclass`)
 
 ```python
 from fudgeo import Field, GeoPackage
