@@ -1,3 +1,26 @@
+### v0.3.0
+- added `generate_points_along_lines` (Management - Sampling)
+- added `generate_transects_along_lines` (Management - Sampling)
+- added `generate_rectangles_along_lines` (Management - Sampling)
+- added `generate_points_along_3d_lines` (3D - Features)
+- added `calculate_missing_z_values` (3D - Features)
+- added `densify` (Editing)
+- added `flip` (Editing)
+- added `erase_point` (Editing)
+- added `count_overlapping_features` (Analysis - Overlay)
+- added `unsplit_line` (Management - Features)
+- added `split_line_at_point` (Management - Features)
+- added `near` (Analysis - Proximity)
+- added `generate_near_table` (Analysis - Proximity)
+- added `generate_origin_destination_links` (Analysis - Proximity)
+- added `tabulate_intersection` (Analysis - Statistics)
+- added `summarize_within` (Analysis - Statistics)
+- added `identity` (Analysis - Overlay)
+- added `update` (Analysis - Overlay)
+- added `append` (Management - General)
+- force fields to nullable during `union` and `symmetric_difference`
+- fix type annotations to ensure compatibility with 3.12
+
 ### v0.2.3
 - add support for `date` and `datetime` in `features_to_geojson`
 
