@@ -1,3 +1,34 @@
+## Delimited File
+### `delimited_file_to_table`
+Convert a delimited file to a table. Field names are derived from the file header.  
+Field data types are automatically guessed by sampling values in the file.
+
+```python
+from pathlib import Path
+from fudgeo import GeoPackage, Table
+from spyops.conversion import delimited_file_to_table
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+target = Table(gpkg, name='good')
+
+delimited_file_to_table(Path.home().joinpath('good.csv'), target=target)
+```
+
+### `table_to_delimited_file`
+Export rows from a table or feature class to a delimited file optionally
+using a where clause, sorting the rows, and using field or alias names
+as the headers.
+
+```python
+from pathlib import Path
+from spyops.conversion import table_to_delimited_file
+
+gpkg = GeoPackage('/some/path/inputs.gpkg')
+source = FeatureClass(gpkg, name='airport_p')
+
+table_to_delimited_file(source, target=Path.home().joinpath('airport_p.csv'))
+```
+
 ## GeoPackage
 ### `export_features`
 Export features from a feature class to a new feature class optionally
@@ -159,35 +190,4 @@ gpkg = GeoPackage('/some/path/inputs.gpkg')
 target = FeatureClass(gpkg, name='airport_p')
 
 geojson_to_features(Path.home().joinpath('point.geojson'), target=target)
-```
-
-## Delimited File
-### `delimited_file_to_table`
-Convert a delimited file to a table. Field names are derived from the file header.  
-Field data types are automatically guessed by sampling values in the file.
-
-```python
-from pathlib import Path
-from fudgeo import GeoPackage, Table
-from spyops.conversion import delimited_file_to_table
-
-gpkg = GeoPackage('/some/path/inputs.gpkg')
-target = Table(gpkg, name='good')
-
-delimited_file_to_table(Path.home().joinpath('good.csv'), target=target)
-```
-
-### `table_to_delimited_file`
-Export rows from a table or feature class to a delimited file optionally
-using a where clause, sorting the rows, and using field or alias names
-as the headers.
-
-```python
-from pathlib import Path
-from spyops.conversion import table_to_delimited_file
-
-gpkg = GeoPackage('/some/path/inputs.gpkg')
-source = FeatureClass(gpkg, name='airport_p')
-
-table_to_delimited_file(source, target=Path.home().joinpath('airport_p.csv'))
 ```
