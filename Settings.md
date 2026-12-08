@@ -1,7 +1,9 @@
 Settings can be used globally or on a specific function call using context managers.
 
 ## General
+### Overwrite
 The default for `spyops` is to avoid overwriting existing GeoPackages, Feature Classes, and Tables.  
+This can be controlled using the `overwrite` setting.
 
 ```python
 from spyops.analysis import clip
