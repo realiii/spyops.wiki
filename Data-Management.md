@@ -952,8 +952,7 @@ remove_spatial_index(source)
 ### `define_projection`
 Change the coordinate reference system for a feature class without changing
 any coordinate values.  The output spatial reference system will be the
-specified coordinate reference system.  The srs_id for each geometry is
-updated during this process.
+specified coordinate reference system. 
 
 ```python
 from fudgeo import FeatureClass, GeoPackage
