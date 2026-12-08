@@ -505,7 +505,7 @@ tbl = frequency(source, target=target, group_fields=['COUNTRY', 'ADMINTYPE'],
                 stats_fields=Sum('Shape_Area'))
 ```
 
-For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
+For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics-1) function.
 
 ### `statistics`
 Calculate summary statistics for selected fields in a table or feature class.  
@@ -595,7 +595,7 @@ fc, tbl = summarize_within(
     stats_fields=[First('NAME')], field='ISO_CC', target_table=target_table)
 ```
 
-For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
+For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics-1) function.
 
 ### `tabulate_intersection`
 Perform an intersection of the source and operator feature classes,
@@ -620,4 +620,4 @@ tbl = tabulate_intersection(
     stats_fields=[First('NAME1')], length_unit=LengthUnit.MILES)
 ```
 
-For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
+For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics-1) function.

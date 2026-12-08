@@ -884,7 +884,7 @@ The `statistics` parameter is optional, it is used to specify the statistics to 
 calculated on attributes from the feature class.  The fields used for statistics 
 do not need to be part of those specified for `group_fields`.  
 
-For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics) function.
+For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics-1) function.
 
 ## Indexes
 ### `add_attribute_index`
