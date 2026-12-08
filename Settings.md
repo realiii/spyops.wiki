@@ -18,6 +18,31 @@ with Swap(Setting.OVERWRITE, True):
     fc = clip(source, operator=operator, target=target)
 ```
 
+### On Invalid
+The `on_invalid` setting is used to control how invalid geometries are handled
+when read from a `GeoPackage`.  By default, when an invalid geometry is encountered
+`spyops` will raise an exception.  
+
+In the case where an invalid geometry is encountered it is recommended to use the 
+[`check_geometry`](https://github.com/realiii/spyops/wiki/Data-Management#check_geometry)` function
+and the [`repair_geometry`](https://github.com/realiii/spyops/wiki/Data-Management#repair_geometry)` function
+to find and resolve issues in the feature class.  This is the best option.
+
+As an alternative, the `on_invalid` setting can be used, this can serve as a
+quick way to ignore or fix issues on-the-fly but does not address underlying
+geometry issues in the feature class.
+
+```python
+from fudgeo.enumeration import OnInvalid
+from spyops.analysis import clip
+from spyops.environment import ANALYSIS_SETTINGS, Setting
+from spyops.environment.context import Swap
+
+# set on_invalid option for a specific function call
+with Swap(Setting.ON_INVALID, OnInvalid.fix):
+    fc = clip(source, operator=operator, target=target)
+```
+
 ## Coordinates
 ### Output Coordinate System
 The `output_coordinate_system` setting can be used to specify the coordinate reference system (CRS) for the `target`
