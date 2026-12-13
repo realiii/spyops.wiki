@@ -101,7 +101,7 @@ configure_grids(data_path=Path('/Users/username/folder/grids'))
 
 Transformations can be specified `geographic_transformations` setting, transformations that apply to the 
 Spatial Reference Systems of the `source`, `operator` feature classes and / or the `output_coordinate_system` will be
-prefered when performing coordinate transformations.
+preferred when performing coordinate transformations.
 
 ```python
 from pyproj import CRS, Transformer
@@ -184,7 +184,7 @@ with Swap(Setting.XY_TOLERANCE, 0.001):
 ```
 
 The units of the `xy_tolerance` are interpreted as being the same as the coordinate reference system of the `source` 
-feature class in the function call.  In situatations where the `source` and / or `operator` units differ from one 
+feature class in the function call.  In situations where the `source` and / or `operator` units differ from one 
 another or are different from the `output_coordinate_system` units, the `xy_tolerance` will be converted to the correct
 units as based on the CRS of the `target` (either from `source` or from `output_coordinate_system`).
 Be cautious when working with a mixture of different coordinate reference systems that have different units 
