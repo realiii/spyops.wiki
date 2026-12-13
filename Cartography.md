@@ -5,13 +5,13 @@ based on the specified tolerance.
 
 ```python
 from fudgeo import FeatureClass, GeoPackage
-from spyops.cartography import Meters, simplify_line
+from spyops.cartography import Metres, simplify_line
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['topography_z_l']
 target = FeatureClass(gpkg, name='simplified_contours_l')
 
-fc = simplify_line(source, target=target, tolerance=Meters(100))
+fc = simplify_line(source, target=target, tolerance=Metres(100))
 ```
 
 ### `simplify_polygon`
@@ -20,13 +20,13 @@ based on the specified tolerance.
 
 ```python
 from fudgeo import FeatureClass, GeoPackage
-from spyops.cartography import Meters, simplify_polygon
+from spyops.cartography import Metres, simplify_polygon
 
 gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
 source = gpkg['hydro_z_a']
 target = FeatureClass(gpkg, name='simplified_water_a')
 
-fc = simplify_polygon(source, target=target, tolerance=Meters(50))
+fc = simplify_polygon(source, target=target, tolerance=Metres(50))
 ```
 
 ### `smooth_line`

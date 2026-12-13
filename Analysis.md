@@ -267,7 +267,7 @@ Create polygons that are a specified distance around the input features.
 from fudgeo import FeatureClass, GeoPackage
 from spyops.analysis import (
     BufferTypeOption, DecimalDegrees, DissolveOption,
-    EndOption, Meters, SideOption, buffer)
+    EndOption, Metres, SideOption, buffer)
 
 gpkg = GeoPackage('../world_features.gpkg')
 
@@ -276,13 +276,13 @@ source = gpkg['admin_a']
 target = FeatureClass(geopackage=gpkg, name='buffered_admin_a')
 areas = buffer(source, target=target, distance='LIN_UNIT')
 
-# buffer each line feature by 250 meters on the right side of the line,
+# buffer each line feature by 250 metres on the right side of the line,
 # group based on ISO_CC and RANK fields and dissolve based on the grouping
 # buffers are calculated using geodesic techniques
 source = gpkg['roads_l']
 target = FeatureClass(geopackage=gpkg, name='grouped_roads_l')
 grouped = buffer(
-    source, target=target, distance=Meters(250),
+    source, target=target, distance=Metres(250),
     buffer_type=BufferTypeOption.GEODESIC, dissolve_option=DissolveOption.LIST,
     group_fields=['ISO_CC', 'RANK'], side_option=SideOption.RIGHT,
     end_option=EndOption.FLAT)
@@ -301,8 +301,8 @@ following units are supported as input to `distance`:
 - `DecimalDegrees` (aliased as `Degrees`)
 - `FeetInternational` (aliased as `Feet`)
 - `FeetUS` (aliased as `USSurveyFeet`)
-- `Kilometers` (aliased as `Kilometres`)
-- `Meters` (aliased as `Metres`)
+- `Kilometres` (aliased as `Kilometers`)
+- `Metres` (aliased as `Meters`)
 - `MilesInternational` (aliased as `Miles`)
 - `MilesUS` (aliased as `USSurveyMiles` and `StatuteMiles`)
 - `NauticalMilesInternational` (aliased as `NauticalMiles`)
@@ -314,18 +314,18 @@ following units are supported as input to `distance`:
 When the `distance` is specified using a `Field` (or the name of a field) then the `Field` must
 have a numeric or text data type.  When the `Field` is numeric then the `distance` will be
 interpreted as being the same units as the input feature class. For example, in a feature 
-class with a Geographic Coordinthate System (GCS) the value of `0.1` in the `distance` field
+class with a Geographic Coordinate System (GCS) the value of `0.1` in the `distance` field
 will be interpreted as `0.1 Decimal Degrees` and translated to `DecimalDegrees(0.1)`. 
 
 When the `Field` data type is text then the values in the field will be parsed into units. 
-For example, the value of `1000 m` in the `distance` field will be translated to `Meters(1000)`.
+For example, the value of `1000 m` in the `distance` field will be translated to `Metres(1000)`.
 The following unit names are supported:
 
 - `DecimalDegrees`: dd, decimal degree, decimal degrees, decimal_degree, decimal_degrees, decimaldegree, decimaldegrees, deg, degree, degrees
 - `FeetInternational`: feet, feet int, feet international, feet_int, feet_international, feetint, feetinternational, foot, foot int, foot international, foot_int, foot_international, footint, footinternational, ft
 - `FeetUS`: feet us, feet_us, feetus, foot us, foot_us, footus, us feet, us foot, us survey feet, us survey foot, us_feet, us_foot, us_survey_feet, us_survey_foot, usfeet, usfoot, ussurveyfeet, ussurveyfoot
-- `Kilometers`: kilometer, kilometers, kilometre, kilometres, km, kms
-- `Meters`: m, meter, meters, metre, metres, ms
+- `Kilometres`: kilometer, kilometers, kilometre, kilometres, km, kms
+- `Metres`: m, meter, meters, metre, metres, ms
 - `MilesInternational`: mi, mile, mile int, mile international, mile_int, mile_international, mileint, mileinternational, miles, miles int, miles international, miles_int, miles_international, milesint, milesinternational, statute mile, statute miles, statute_mile, statute_miles, statutemile, statutemiles
 - `MilesUS`: mile us, mile_us, miles us, miles_us, milesus, mileus, us mile, us miles, us survey mile, us survey miles, us_mile, us_miles, us_survey_mile, us_survey_miles, usmile, usmiles, ussurveymile, ussurveymiles
 - `NauticalMilesInternational`: nautical mile, nautical mile international, nautical miles, nautical miles international, nautical_mile, nautical_mile_international, nautical_miles, nautical_miles_international, nauticalmile, nauticalmileinternational, nauticalmiles, nauticalmilesinternational, nm
@@ -339,15 +339,15 @@ coordinate reference system (CRS) and input `distance` type (Angular and/or Line
 
 | CRS | Units   | Buffer Type | Mode     | Notes                                                              |
 |-----|---------|-------------|----------|--------------------------------------------------------------------|
-| GCS | Angular | Geodesic    | Geodesic | Equivalent distance calculated in meters for each feature          |
+| GCS | Angular | Geodesic    | Geodesic | Equivalent distance calculated in metres for each feature          |
 | GCS | Angular | Planar      | Planar   | Decimal Degree distance applied as is to each feature              |
-| GCS | Linear  | Geodesic    | Geodesic | Distance converted to meters, applied in an equidistant projection |
-| GCS | Linear  | Planar      | Geodesic | Distance converted to meters, applied in an equidistant projection |
+| GCS | Linear  | Geodesic    | Geodesic | Distance converted to metres, applied in an equidistant projection |
+| GCS | Linear  | Planar      | Geodesic | Distance converted to metres, applied in an equidistant projection |
 | GCS | Mixed   | Geodesic    | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
 | GCS | Mixed   | Planar      | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
-| PCS | Angular | Geodesic    | Geodesic | Equivalent distance calculated in meters for each feature          |
-| PCS | Angular | Planar      | Geodesic | Equivalent distance calculated in meters for each feature          |
-| PCS | Linear  | Geodesic    | Geodesic | Distance converted to meters, applied in an equidistant projection |
+| PCS | Angular | Geodesic    | Geodesic | Equivalent distance calculated in metres for each feature          |
+| PCS | Angular | Planar      | Geodesic | Equivalent distance calculated in metres for each feature          |
+| PCS | Linear  | Geodesic    | Geodesic | Distance converted to metres, applied in an equidistant projection |
 | PCS | Linear  | Planar      | Planar   | Distance converted to CRS units, applied in feature class CRS      |
 | PCS | Mixed   | Geodesic    | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
 | PCS | Mixed   | Planar      | Geodesic | Distance type mix, calculates distance for use in Geodesic         |
@@ -405,16 +405,16 @@ closest_count=5 will return the 5 nearest operator features).
 
 ```python
 from fudgeo import FeatureClass, GeoPackage, Table
-from spyops.analysis import LengthUnit, SearchRadiusOption, Meters, generate_near_table
+from spyops.analysis import LengthUnit, SearchRadiusOption, Metres, generate_near_table
 
 gpkg = GeoPackage('../ntdb_zm.gpkg')
 
 source = gpkg['toponymy_p']
 target = Table(name='topo_nearest', geopackage=gpkg)
 # exclusively find the closest feature within the same feature class
-# using a maximum of 1000 meter search radius
+# using a maximum of 1000 metre search radius
 tbl = generate_near_table(
-    source, operator=source, target=target, search_radius=Meters(1000), 
+    source, operator=source, target=target, search_radius=Metres(1000), 
     search_option=SearchRadiusOption.GEODESIC)
 
 source = gpkg['toponymy_6654_p']
@@ -442,7 +442,7 @@ gpkg = GeoPackage('../world_features.gpkg')
 
 source = gpkg['admin_a']
 target = FeatureClass(geopackage=gpkg, name='buffered_admin_a')
-# buffer each polygon feature by distances in kilometers, negative distances
+# buffer each polygon feature by distances in kilometres, negative distances
 # will buffer the feature inside the polygon
 distances = [-20, -10, 0, 10, 20, 35, 50]
 rings = multiple_buffer(
@@ -469,14 +469,14 @@ the nearest feature.
 
 ```python
 from fudgeo import FeatureClass, GeoPackage
-from spyops.analysis import LengthUnit, SearchRadiusOption, Meters, near
+from spyops.analysis import LengthUnit, SearchRadiusOption, Metres, near
 
 gpkg = GeoPackage('../ntdb_zm.gpkg')
 
 source = gpkg['toponymy_p']
 # exclusively find the closest feature within the same feature class
-# using a maximum of 1000 meter search radius
-near(source, operator=source, search_radius=Meters(1000), 
+# using a maximum of 1000 metre search radius
+near(source, operator=source, search_radius=Metres(1000), 
      search_option=SearchRadiusOption.GEODESIC)
 
 source = gpkg['toponymy_6654_p']
