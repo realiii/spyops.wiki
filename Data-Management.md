@@ -228,6 +228,26 @@ fc = feature_vertices_to_points(source=source, target=target,
                                 point_type=PointTypeOption.BOTH_ENDS)
 ```
 
+### `geodetic_densify`
+Create a feature class in which the segments of source lines or polygons
+are densified based on a specified geodetic path algorithm.  Densified
+points are placed approximately at the specified distance between the
+segment start and end points.
+
+```python
+from fudgeo import GeoPackage, FeatureClass
+from spyops.management import GeodeticPathOption, Miles, geodetic_densify
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_l']
+
+# use geodesic paths approximate every 10 miles along the lines
+target = FeatureClass(geopackage=gpkg, name='transmission_geo_l')
+fc = geodetic_densify(source, target=target, 
+                      path_option=GeodeticPathOption.GEODESIC, 
+                      distance=Miles(10))
+```
+
 ### `minimum_bounding_geometry`
 Create a feature class containing polygons which represent the specified
 minimum bounding geometry type around each input feature, all input 
