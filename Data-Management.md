@@ -42,6 +42,30 @@ def change(zs):
 adjust_3d_z(source, adjuster=change, where_clause="""FID <= 10""")
 ```
 
+### `bearing_distance_to_line`
+Create a line feature class from the source table or feature class using
+the input parameters for XY location, distance, and bearing.  The generated
+lines are built using the specified path option and in the specified
+coordinate system.  The PLANAR path option is only applicable to projected
+coordinate systems.
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from pyproj import CRS
+from spyops.management import (
+    AngleUnit, BearingPathOption, LengthUnit, bearing_distance_to_line)
+
+gpkg = GeoPackage('/some/path/geodesic.gpkg')
+source = gpkg['survey_data_table']
+target = FeatureClass(gpkg, name='survey_l')
+
+fc = bearing_distance_to_line(
+    source, target=target, x_field='LON', y_field='LAT', distance_field='DIST',
+    bearing_field='BEAR', distance_unit=LengthUnit.KILOMETERS,
+    bearing_unit=AngleUnit.DEGREES, path_option=BearingPathOption.GEODESIC,
+    coordinate_system=CRS(4326))
+```
+
 ### `calculate_geometry_attributes`
 Calculates geometry attributes for a feature class.  Options vary based on
 the geometry type and dimensionality of the geometry, that is, does the
