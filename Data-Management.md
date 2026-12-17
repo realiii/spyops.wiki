@@ -415,6 +415,32 @@ target = FeatureClass(geopackage=gpkg, name='segments_l')
 fc = split_line_at_vertices(source=source, target=target)
 ```
 
+### `table_to_ellipse`
+Create a feature class containing ellipse geometries as defined by
+the input parameters of center X and center Y, semi major and semi minor
+axes, and bearing angle.  The PLANAR option is only available when the
+coordinate system is a projected coordinate system.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from pyproj import CRS
+from spyops.management import (
+    AngleUnit, BufferTypeOption, EllipseGeometryType, LengthUnit)
+
+gpkg = GeoPackage('/some/path/geodesic.gpkg')
+source = gpkg['ellipse_table']
+target = FeatureClass(gpkg, name='ell_a')
+
+table_to_ellipse(source, target=target, x_field='LON', y_field='LAT',
+                 major_field='MAJOR', minor_field='MINOR',
+                 distance_unit=LengthUnit.METERS,
+                 bearing_field='BEAR', bearing_unit=AngleUnit.DEGREES, 
+                 buffer_type=BufferTypeOption.GEODESIC,
+                 geometry_type=EllipseGeometryType.POLYGON,
+                 coordinate_system=CRS(4326))
+```
+
 ### `unsplit_line`
 Join line features that have coincident end points.  Optionally perform
 the operation within a group of lines based one or more group fields and
