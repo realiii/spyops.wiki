@@ -1,5 +1,3 @@
-from docutils.parsers.rst.directives import percentagefrom docutils.nodes import target
-
 ## Features
 ### `add_xy_coordinates`
 Adds `POINT_X` and `POINT_Y` fields to a feature class.  Adds a `POINT_Z` field
@@ -957,6 +955,26 @@ calculated on attributes from the feature class.  The fields used for statistics
 do not need to be part of those specified for `group_fields`.  
 
 For supported statistics refer to the [`statistics`](https://github.com/realiii/spyops/wiki/Analysis#statistics-1) function.
+
+### `eliminate`
+Removes selected polygons by merging them with adjacent polygons. Polygons
+into which the selected polygons are merged is based on longest or shortest
+shared boundary length or largest / smallest area.  Polygon selection is 
+based on the where clause provided by the expression argument
+(e.g. 'AREA < 20 AND FID IN (10, 11, 12, 13)')
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import EliminateMergeOption, eliminate
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['hydro_6654_a']
+
+target = FeatureClass(geopackage=gpkg, name='hydro_sans_islands_a')
+eliminate(source, target=target, expression="""ENTITY = 'Island'""", 
+          merge_option=EliminateMergeOption.AREA_LARGEST, xy_tolerance=0.001)
+```
 
 ### `eliminate_polygon_part`
 Removes parts of polygons smaller than an absolute area, percentage area, 
