@@ -258,3 +258,16 @@ path = Path('/some/data')
 with Swap(Setting.SCRATCH_FOLDER, path):
     ...
 ```
+
+## Python
+### except hook
+In tracebacks from `spyops` functions there can be a large amount of internal frame reporting due to 
+the use of validation decorators.  If this is problematic then the following except hook can be used 
+(see example), this hook is not installed by default.
+
+```python
+import sys
+from spyops.hook import validation_excepthook
+
+sys.excepthook = validation_excepthook
+```
