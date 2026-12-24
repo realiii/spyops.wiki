@@ -1239,6 +1239,25 @@ target = FeatureClass(geopackage=gpkg, name='xsect_l')
 fc = generate_transects_along_lines(source, target=target, placement='200 m', length='100 ft')
 ```
 
+### `subset_features`
+Copy a random subset of source features to the training feature class.
+The size is an absolute feature count or a percentage of the source,
+depending on the size option. If a testing feature class is specified, it
+contains all remaining source features.
+
+
+```python
+from fudgeo import FeatureClass, GeoPackage
+from spyops.management import SubsetSizeOption, subset_features
+
+gpkg = GeoPackage('/some/path/ntdb_zm.gpkg')
+source = gpkg['transmission_l']
+
+target_training = FeatureClass(geopackage=gpkg, name='training_l')
+fc, _ = subset_features(source, target_training=target_training, size=50, 
+                        size_option=SubsetSizeOption.ABSOLUTE)
+```
+
 ## Table
 ### `copy_rows`
 Copy rows from a table using a where clause (optional) and 
